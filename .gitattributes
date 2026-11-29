@@ -1,0 +1,6 @@
+# Preserve exact CSV bytes: manifest SHA-256 values depend on line endings.
+*.csv -text
+*.npz binary
+*.ts binary
+*.png binary
+*.gz binary
