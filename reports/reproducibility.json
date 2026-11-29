@@ -1,0 +1,12 @@
+{
+  "wood": {
+    "max_bank_absolute_difference": 0.0,
+    "threshold_difference": 0.0,
+    "passed": true
+  },
+  "carpet": {
+    "max_bank_absolute_difference": 0.0,
+    "threshold_difference": 0.0,
+    "passed": true
+  }
+}

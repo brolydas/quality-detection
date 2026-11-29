@@ -1,0 +1,191 @@
+[
+  {
+    "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad",
+    "status": "retrieved",
+    "links": [
+      {
+        "text": "Interfaces",
+        "url": "https://www.mvtec.com/downloads/interfaces"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads/interfaces"
+      },
+      {
+        "text": "Datasets",
+        "url": "https://www.mvtec.com/research-teaching/datasets"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/research-teaching/datasets"
+      },
+      {
+        "text": "MVTec AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+      },
+      {
+        "text": "MVTec AD2",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2"
+      },
+      {
+        "text": "MVTec 3D-AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-3d-ad"
+      },
+      {
+        "text": "MVTec LOCO AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-loco-ad"
+      },
+      {
+        "text": "MVTec D2S",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-d2s"
+      },
+      {
+        "text": "MVTec ITODD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-itodd"
+      },
+      {
+        "text": "MVTec MV-BALL",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-mv-ball"
+      },
+      {
+        "text": "MVTec Screws",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-screws"
+      },
+      {
+        "text": "MVTec Tracker Evaluation",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-tracker-evaluation"
+      },
+      {
+        "text": "Downloads",
+        "url": "https://www.mvtec.com/downloads"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads"
+      },
+      {
+        "text": "Software Manager",
+        "url": "https://www.mvtec.com/downloads/software-manager"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads/software-manager"
+      },
+      {
+        "text": "HALCON",
+        "url": "https://www.mvtec.com/downloads/halcon"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads/halcon"
+      },
+      {
+        "text": "MERLIC",
+        "url": "https://www.mvtec.com/downloads/merlic"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads/merlic"
+      },
+      {
+        "text": "Deep Learning Tool",
+        "url": "https://www.mvtec.com/downloads/deep-learning-tool"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads/deep-learning-tool"
+      },
+      {
+        "text": "Interfaces",
+        "url": "https://www.mvtec.com/downloads/interfaces"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/downloads/interfaces"
+      },
+      {
+        "text": "Datasets",
+        "url": "https://www.mvtec.com/research-teaching/datasets"
+      },
+      {
+        "text": "Datasets",
+        "url": "https://www.mvtec.com/research-teaching/datasets"
+      },
+      {
+        "text": "To overview",
+        "url": "https://www.mvtec.com/research-teaching/datasets"
+      },
+      {
+        "text": "MVTec AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+      },
+      {
+        "text": "MVTec AD2",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2"
+      },
+      {
+        "text": "MVTec 3D-AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-3d-ad"
+      },
+      {
+        "text": "MVTec LOCO AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-loco-ad"
+      },
+      {
+        "text": "MVTec D2S",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-d2s"
+      },
+      {
+        "text": "MVTec ITODD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-itodd"
+      },
+      {
+        "text": "MVTec MV-BALL",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-mv-ball"
+      },
+      {
+        "text": "MVTec Screws",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-screws"
+      },
+      {
+        "text": "MVTec Tracker Evaluation",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-tracker-evaluation"
+      },
+      {
+        "text": "MVTec AD",
+        "url": "https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+      },
+      {
+        "text": "MVTec AD \u2013 A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+        "url": "https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/05_research_teaching/datasets/mvtec_ad.pdf"
+      },
+      {
+        "text": "The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+        "url": "https://link.springer.com/content/pdf/10.1007/s11263-020-01400-4.pdf"
+      },
+      {
+        "text": "Download the evaluation code",
+        "url": "https://www.mydrive.ch/shares/163177/45dca6b52b7453388ebe2b82e97e064b/download/439517473-1665675012/mvtec_ad_evaluation.tar.xz"
+      },
+      {
+        "text": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      {
+        "text": "Get a license for HALCON or MERLIC",
+        "url": "https://www.mvtec.com/services-support/partner-network/sales-partners"
+      },
+      {
+        "text": "Download MVTec software",
+        "url": "https://www.mvtec.com/downloads"
+      }
+    ],
+    "license_verified": false,
+    "note": "Discovery only. Inspect source, license, labels, specimen identity and file checksums before training."
+  },
+  {
+    "url": "https://data.mendeley.com/datasets/vncdwps24r/5",
+    "status": "robots_disallowed",
+    "links": []
+  }
+]

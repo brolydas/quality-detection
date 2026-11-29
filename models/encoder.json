@@ -1,0 +1,10 @@
+{
+  "artifact": "models/encoder.ts",
+  "sha256": "01bc5a0d2cbb77268e50e3b50364b4036c92c14eb2fd0577f0fbb414bf9c1b9d",
+  "bytes": 11247087,
+  "torch": "2.15.0+cpu",
+  "shape": "N x 3 x 224 x 224 -> N x 28 x 28 x 384",
+  "parity_max_absolute_error": 0.0,
+  "weights": "torchvision ResNet18_IMAGENET1K_V1 through layer3",
+  "preprocessing": "Bilinear full-image resize 224; RGB [0,1]; ImageNet mean/std normalization"
+}

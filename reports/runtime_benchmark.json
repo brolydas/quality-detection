@@ -1,0 +1,11 @@
+{
+  "device": "CPU",
+  "encoder": "bundled TorchScript",
+  "domain": "wood",
+  "samples": 30,
+  "median_ms": 34.400000000000006,
+  "p95_ms": 43.82649999999999,
+  "peak_process_rss_mib": 424.82421875,
+  "scope": "fresh inference-only process; one model loaded, one warm-up; excludes network and camera; desktop host only",
+  "processor": "x86_64"
+}

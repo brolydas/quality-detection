@@ -1,0 +1,132 @@
+{
+  "license": "CC-BY-NC-SA-4.0",
+  "files": [
+    {
+      "path": "data/packs/demo224-000.tar.gz",
+      "bytes": 2747234,
+      "sha256": "3216c209b334743ddf968241b88d652068e55551559e742f5a1e9c7c51cd64de"
+    },
+    {
+      "path": "data/packs/demo224-001.tar.gz",
+      "bytes": 2716199,
+      "sha256": "d30c84a7367119c441d437568e4f1cfc49ac956b85c108bdcb223afe01681ab8"
+    },
+    {
+      "path": "data/packs/demo224-002.tar.gz",
+      "bytes": 2733161,
+      "sha256": "e7e9f0ba9bef9b28c5bd3e7540575481139bb8b9ba493740d6fc11a7598a0689"
+    },
+    {
+      "path": "data/packs/demo224-003.tar.gz",
+      "bytes": 2712867,
+      "sha256": "f741ce7863c271d83e9537375c5507de26e1acf7814e2c20f98c13a494788820"
+    },
+    {
+      "path": "data/packs/demo224-004.tar.gz",
+      "bytes": 2716412,
+      "sha256": "9e037612bfd54440067fa6fcd9e157c53605cb0ee93214cc867c98f03fed7e35"
+    },
+    {
+      "path": "data/packs/demo224-005.tar.gz",
+      "bytes": 2716904,
+      "sha256": "e8300eacfdc0f1387283b1ad45eaeb3aa87bb20426baecc1d9d24f22f99da1da"
+    },
+    {
+      "path": "data/packs/demo224-006.tar.gz",
+      "bytes": 2723326,
+      "sha256": "1a284564f1352c97e71103cbe73965c8e2f0d88f8e2d97b226996c33f28c86cf"
+    },
+    {
+      "path": "data/packs/demo224-007.tar.gz",
+      "bytes": 2716433,
+      "sha256": "6a54af69d500e74bbc05a57eb83f297fa8d738c85856a9449074daf94416e76b"
+    },
+    {
+      "path": "data/packs/demo224-008.tar.gz",
+      "bytes": 2722140,
+      "sha256": "bc012c0a8a4ea020c736edb52cce0d49bc5646236bb00e1b71acd34f3ed6c582"
+    },
+    {
+      "path": "data/packs/demo224-009.tar.gz",
+      "bytes": 2722758,
+      "sha256": "506f969f53b6bf7851b37d44a9ba6c5272a0b8f8ed5b2d2f05468833d2d2353b"
+    },
+    {
+      "path": "data/packs/demo224-010.tar.gz",
+      "bytes": 2721818,
+      "sha256": "bab6e4dc3302facd4ff9d9469016f783543f391eed1ca70e1f9efd4baa25ce70"
+    },
+    {
+      "path": "data/packs/demo224-011.tar.gz",
+      "bytes": 2712471,
+      "sha256": "4686c27ddc89b8c0b508e3551ef0903fc25b75c65f10647aa8420a3bfce258a1"
+    },
+    {
+      "path": "data/packs/demo224-012.tar.gz",
+      "bytes": 2713384,
+      "sha256": "456b6eff0c456cb4bb58454d71a63aa7e8b482264892ce62d0df51887692c3cb"
+    },
+    {
+      "path": "data/packs/demo224-013.tar.gz",
+      "bytes": 2759205,
+      "sha256": "42483828059644f3456112ab5a829def8d0d205021ec180a4cb0587b08d34ba6"
+    },
+    {
+      "path": "data/packs/demo224-014.tar.gz",
+      "bytes": 2746860,
+      "sha256": "8bfd7964b54b6efad7d648b4db54b81caf35e46d54e0b3ed3b164388e798a7e5"
+    },
+    {
+      "path": "data/packs/demo224-015.tar.gz",
+      "bytes": 2725303,
+      "sha256": "659df4b97319e71a8ecdb0e684cad4de051535196bd13690abd8a7ccec64fa13"
+    },
+    {
+      "path": "data/packs/demo224-016.tar.gz",
+      "bytes": 2767977,
+      "sha256": "b2149a43402e05f450fa534c0bdeb18ebeb05655042f56a7d87989c6780266fc"
+    },
+    {
+      "path": "data/packs/demo224-017.tar.gz",
+      "bytes": 2756063,
+      "sha256": "29424c81cfbada0b92f8a5a2557aae8269586f10c2cbecf1737bab91d2c2cd89"
+    },
+    {
+      "path": "data/packs/demo224-018.tar.gz",
+      "bytes": 2750316,
+      "sha256": "f52ace2b211ec76fdef25c8c056acc4cd35248426859974efc0bf0719684516c"
+    },
+    {
+      "path": "data/packs/demo224-019.tar.gz",
+      "bytes": 2805679,
+      "sha256": "a730180ad3b65240391d4f56485a98f7ac2e2723d3d0d5ecea4e4491ad71215c"
+    },
+    {
+      "path": "data/packs/demo224-020.tar.gz",
+      "bytes": 2799212,
+      "sha256": "00f755dd0c5c0c23e94069b5787e2bafacbaa295a9a7b2a721f6e463e33d71c4"
+    },
+    {
+      "path": "data/packs/demo224-021.tar.gz",
+      "bytes": 2750304,
+      "sha256": "5600dff16a159e7e56186a245a266c4c0d383a3f5e5dd636ae95f990c27d945e"
+    },
+    {
+      "path": "data/packs/demo224-022.tar.gz",
+      "bytes": 2775226,
+      "sha256": "ec6f717af60d4e59228817af28fb5f770e3eaabdb885bc2a5f72842eefd7e283"
+    },
+    {
+      "path": "data/packs/demo224-023.tar.gz",
+      "bytes": 2796595,
+      "sha256": "610d7ef7d7f361741287a403b0cf2bc75b2910ae18cb7b4dde64d35da78d4545"
+    },
+    {
+      "path": "data/packs/demo224-024.tar.gz",
+      "bytes": 1369217,
+      "sha256": "de6dd2a9c16e7cb623c4fbadc56188c568e7ada3ecf2e5cef899f3cf6558933a"
+    }
+  ],
+  "images": 723,
+  "note": "MVTec AD derived RGB 224x224 images and nearest-resized masks. Each shard is an independent tar.gz. See data/DATA_CARD.md."
+}

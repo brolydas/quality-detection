@@ -1,0 +1,22 @@
+{
+  "wood": {
+    "decision": "anomaly",
+    "anomaly_score": 56.80994415283203,
+    "latency_ms": 168.55,
+    "grade": null,
+    "domain_match": true
+  },
+  "carpet": {
+    "decision": "anomaly",
+    "anomaly_score": 23.89219856262207,
+    "latency_ms": 65.69,
+    "grade": null,
+    "domain_match": true
+  },
+  "banana_scope_guard": {
+    "decision": "unvalidated",
+    "grade": null,
+    "banana_validated": false,
+    "domain_match": false
+  }
+}

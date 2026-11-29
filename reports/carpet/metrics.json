@@ -1,0 +1,71 @@
+{
+  "domain": "carpet",
+  "dataset": "MVTec AD derived 224px",
+  "test_images": 117,
+  "normal_images": 28,
+  "anomalous_images": 89,
+  "image_auroc": 0.9578651685393258,
+  "image_auroc_bootstrap_95ci": [
+    0.918529293739968,
+    0.9871589085072231
+  ],
+  "average_precision": 0.9882528491622549,
+  "accuracy": 0.8974358974358975,
+  "precision": 0.963855421686747,
+  "recall": 0.898876404494382,
+  "f1": 0.9302325581395349,
+  "confusion_matrix": [
+    [
+      25,
+      3
+    ],
+    [
+      9,
+      80
+    ]
+  ],
+  "confusion_matrix_order": [
+    "normal",
+    "anomaly"
+  ],
+  "normal_false_positive_rate": 0.10714285714285714,
+  "image_threshold": 18.761930465698242,
+  "pixel_threshold": 15.025762557983398,
+  "threshold_selection": "95% conformal normal calibration; no test-label tuning",
+  "latency_ms_median": 28.49,
+  "latency_ms_p95": 50.852,
+  "banana_evaluation": false,
+  "grade_evaluation": false,
+  "manifest_sha256": "6b7d31ca92de8c484f4eeac5a34d5394eb7feae520bae54176505f02ccd5b691",
+  "model_sha256": "f27647729303f674ac9650aed7955de50a10a71ce1c84d2c3eb788d5298d5329",
+  "pixel_auroc": 0.9862632572554314,
+  "pixel_average_precision": 0.5058704410509466,
+  "pixel_iou": 0.19791518689275459,
+  "pixel_metric_note": "All 224x224 test pixels with ground-truth masks, plus normal images; coarse patch heatmaps, not precise fiber boundaries.",
+  "per_defect": {
+    "color": {
+      "n": 19,
+      "anomaly_call_rate": 1.0
+    },
+    "cut": {
+      "n": 17,
+      "anomaly_call_rate": 1.0
+    },
+    "good": {
+      "n": 28,
+      "anomaly_call_rate": 0.10714285714285714
+    },
+    "hole": {
+      "n": 17,
+      "anomaly_call_rate": 0.9411764705882353
+    },
+    "metal_contamination": {
+      "n": 17,
+      "anomaly_call_rate": 0.7647058823529411
+    },
+    "thread": {
+      "n": 19,
+      "anomaly_call_rate": 0.7894736842105263
+    }
+  }
+}
