@@ -1,0 +1,27 @@
+{
+  "task": "material_identification",
+  "labels": [
+    "Abaca",
+    "Cotton",
+    "Hessian",
+    "Linen",
+    "Silk",
+    "Wool"
+  ],
+  "encoder": "frozen ResNet18 layer2/layer3",
+  "feature_dim": 1536,
+  "approach": "five native 224px crops; patch mean/std; crop mean/std; StandardScaler; multinomial logistic regression",
+  "selected_C": 0.01,
+  "validation_macro_f1": {
+    "0.01": 0.9305555555555555,
+    "0.1": 0.9305555555555555,
+    "1.0": 0.9305555555555555
+  },
+  "fit_seconds": 82.72,
+  "model_sha256": "8bc1efe2aa8dfa7d06d8d3ad31909245a5fdaeefe9b554d2a56e8f0c8cf1d690",
+  "manifest_sha256": "63cded1c26818640e975c4f1f05503fbe54a6a6e9e5b8cf141c19f0b38b17efd",
+  "quality_grade_trained": false,
+  "physical_composition_authenticated": false,
+  "split_note": "Within-source contiguous image-index blocks: 0-89 fit, 90-119 validation, 120-149 test. Physical specimen IDs unavailable.",
+  "sklearn_version": "1.8.0"
+}

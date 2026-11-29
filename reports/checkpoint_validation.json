@@ -1,0 +1,8 @@
+{
+  "materials_images_verified": 900,
+  "fibres_images_verified": 96,
+  "material_accuracy": 0.85,
+  "material_macro_f1": 0.8119122257053292,
+  "yarn_tenacity_cN_per_tex_r2": 0.9350920177000002,
+  "yarn_elongation_percent_r2": 0.9105214649372713
+}

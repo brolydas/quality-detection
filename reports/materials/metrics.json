@@ -1,0 +1,121 @@
+{
+  "accuracy": 0.85,
+  "balanced_accuracy": 0.85,
+  "macro_f1": 0.8119122257053292,
+  "log_loss": 0.32897195413925157,
+  "confusion_matrix": [
+    [
+      30,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      27,
+      0
+    ],
+    [
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      30,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      30
+    ]
+  ],
+  "labels": [
+    "Abaca",
+    "Cotton",
+    "Hessian",
+    "Linen",
+    "Silk",
+    "Wool"
+  ],
+  "class_report": {
+    "Abaca": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "Cotton": {
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1-score": 0.18181818181818182,
+      "support": 30.0
+    },
+    "Hessian": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "Linen": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "Silk": {
+      "precision": 0.5263157894736842,
+      "recall": 1.0,
+      "f1-score": 0.6896551724137931,
+      "support": 30.0
+    },
+    "Wool": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "accuracy": 0.85,
+    "macro avg": {
+      "precision": 0.9210526315789473,
+      "recall": 0.85,
+      "f1-score": 0.8119122257053292,
+      "support": 180.0
+    },
+    "weighted avg": {
+      "precision": 0.9210526315789473,
+      "recall": 0.85,
+      "f1-score": 0.8119122257053292,
+      "support": 180.0
+    }
+  },
+  "split_counts": {
+    "train": 540,
+    "validation": 180,
+    "test": 180
+  },
+  "scientific_scope": "Within-source image-block holdout. Repeated views may depict the same physical cloth; this is not specimen-independent or external validation."
+}

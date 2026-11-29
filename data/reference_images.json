@@ -1,0 +1,18 @@
+[
+  {
+    "path": "data/processed/references/jute_sem.jpg",
+    "author": "CSIRO",
+    "license": "CC-BY-3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_8271_Jute_fibre.jpg",
+    "sha256": "46419da2d89265e0d237efa1a475a0582d58f57566fe921f1bbbda9643e00ef6",
+    "purpose": "geometry/reference only; no quality labels"
+  },
+  {
+    "path": "data/processed/references/jute_bundle.jpg",
+    "author": "Fahad Faisal",
+    "license": "CC-BY-SA-3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SilkRoad_BD..Raw_jute_of_Faridpur.JPG",
+    "sha256": "239fd8053191a338e798b20f6d48315fcc6877659b7cc1002e1847bd757aeb33",
+    "purpose": "geometry/reference only; no quality labels"
+  }
+]

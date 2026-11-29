@@ -1,35 +1,29 @@
-# Model card
+# Model card: jute and fibre version 2
 
-## Intended use
+## Geometry monitoring
 
-Professor demonstration of an operational image-anomaly pipeline using two fitted proxy domains. The wood model illustrates a plant-based surface; carpet illustrates textile defect inspection. No banana or lotus fiber examples were available for fitting, calibration or testing.
+Deterministic image analysis, no fitted quality labels. Foreground segmentation uses grayscale Otsu or Otsu on RGB distance from estimated border background. Small components/holes are cleaned; optional convex hull provides an explicit bundle envelope. PCA gives projected span/orientation/alignment, skeleton plus distance transform gives apparent widths, and a skeleton graph gives approximate visible centerline diameter. Edge censoring and overlap are reported. Width is not tex fineness, an individual anatomical diameter or a tensile measurement.
 
-## Architecture and training
+## Natural-material identification
 
-Frozen torchvision ResNet18 ImageNet-1K V1, through layers 2 and 3. Per-layer 3x3 average pooling, bilinear alignment at 28x28, concatenated 384-dimensional patch vectors. Train-only mean and standard deviation (floor 0.05), fixed Gaussian projection to 96 dimensions, uniform random 4,096-vector reference bank (seed 42). This is nearest-neighbor density modeling, not supervised grade classification or CNN fine-tuning.
+Frozen ImageNet ResNet18 through layers 2/3, distributed as the existing 11.25 MB TorchScript encoder. Five 224px crops are taken after a maximum 768px-side normalization. Per-patch channel mean/std produce 768 dimensions per crop; crop mean/std produce a 1,536-dimensional image descriptor. A train-only StandardScaler and multinomial logistic regression are fitted. Validation selects C from 0.01, 0.1, 1; the tie chooses 0.01. No backbone fine-tuning.
 
-`encoder.ts` is an exported TorchScript encoder with no classification head/layer4. `encoder.json` records hash, tensor shapes and exact eager/export parity. TorchScript remains a supported compatibility path in the tested runtime but is deprecated upstream; a future embedded deployment should consider `torch.export`/ExecuTorch or an independently validated ONNX conversion. No ARM/NPU inference was tested.
+Data: actual Abaca, Cotton, Hessian, Linen, Silk and Wool images. Fit/validation/test 540/180/180 with contiguous source-index block boundaries. Test accuracy 0.85 and macro-F1 0.8119; cotton recall is only 0.10. This is not a specimen-independent validation. Softmax scores are not calibrated probabilities and cannot reliably reject every unknown material. No quality grade is output.
 
-Each `model.npz` stores four numeric arrays: center, scale, projection and bank. Loading disables NumPy pickles and checks SHA-256 against metadata. Only load the bundled trusted TorchScript artifact; its checksum protects integrity, not the trustworthiness of arbitrary external code.
+`models/materials/model.npz` contains numeric scaler coefficients and linear weights; loading disables NumPy pickles and verifies SHA-256. Encoder hash is also verified. TorchScript is a compatibility export; the tested runtime deprecates this path, so future board work should evaluate newer supported exports and numerical parity.
 
-## Decision rule
+## Jute property regression
 
-Nearest-bank Euclidean patch distances are resized and Gaussian-smoothed (sigma 4). Image score is heatmap maximum. Image decision threshold is the finite-sample upper conformal normal-calibration quantile at alpha=0.05. Calibration group maxima are used if several images share a physical group. Marginal normal coverage needs exchangeability of calibration and inference groups; it does not guarantee the observed test false-alarm rate or cover shifted materials.
+Published Mendeley workbook with 414 records, no paired images. Four measured fibre inputs: root content %, defect %, bundle strength g/tex, fineness tex. Two targets: yarn tenacity cN/tex and elongation %. Fit/validation/test is 248/83/83, seed 42. Validation compares mean baseline, standardized Ridge alpha 10, standardized RBF-SVR (C=30, gamma=0.2, epsilon=0.05), and Random Forest (300 trees, min_samples_leaf=2, max_features=1.0).
 
-Pixel threshold is the 99.5th percentile of all normal-calibration heatmap pixels. It is diagnostic and has no independent pixel-coverage guarantee. A heatmap is not an object bounding box or a reliable individual-fiber segmentation. The UI highlights a heuristic review band from 0.9x to 1.1x the image threshold, which is not calibrated uncertainty.
+Selection minimizes mean validation MAE divided by training-target standard deviations. Selected Random Forest remains fitted on the training rows only. Test R² is 0.9351/0.9105 and MAE 0.2041 cN/tex / 0.1342 percentage points. These are row-held-out estimates; missing specimen/batch IDs limit independence claims.
 
-## Evaluation
+90% validation-residual half-widths are 0.3775 cN/tex and 0.2380 percentage points. The same set selected the model, so intervals are exploratory and have no formal conformal coverage guarantee. Empirical test interval coverage is 85.54% and 86.75%. The API flags inputs outside the fitted training ranges and rejects nonphysical values. Images cannot supply these laboratory inputs automatically.
 
-See `reports/*/metrics.json` and `predictions.csv` for exact measured evidence, confusion matrices, latency and manifest hashes. AUROC and accuracy are different. Some anomalies are missed; some normal surfaces trigger false alarms. Scores are distances, not confidence percentages.
+The bundled `model.joblib` is a trusted serialized sklearn artifact. Only load this verified local file; never accept uploaded pickles. scikit-learn 1.8.0 is pinned for compatibility. Metadata retains artifact/data hashes, feature order, units and training ranges.
 
-## Scope safeguards
+## Scope and licenses
 
-The operator must declare material. A different declared material requires explicit exploratory mode and returns `decision=unvalidated`, `grade=null`, `banana_validated=false`. Small, near-uniform and mostly clipped images are also unvalidated. These capture checks cannot detect all out-of-domain inputs. A user who misdeclares material can receive a misleading in-domain result.
+The current interface exposes actual fibres, natural materials and jute measured-property models. It does not claim a trained raw-jute image defect classifier, commercial TD/W grades, camera-based tensile strength or chemically authenticated composition. Generic group-safe anomaly fitting remains available for a future expert-labeled fibre dataset.
 
-## Edge deployment
-
-Frozen encoder 11.25 MB; each bank about 1.6 MB compressed (1.57 MB bank values before container overhead; bank contains 4096x96 float32 entries). Main tensors: image 1x3x224x224 and patch features 1x28x28x384. Query chunks cap distance-matrix memory at about 32 MiB per 2048x4096 float32 chunk. The fresh desktop inference process measured peak RSS 424.82 MiB; target-board memory, power and thermal behavior still require measurement. Current CPU timing excludes upload and model-loading time.
-
-## Licenses
-
-Original code retains the repository MIT license. Data and derived reference memory banks should be treated under MVTec CC BY-NC-SA 4.0. The encoder derives from torchvision's publicly distributed ResNet18 ImageNet weights. torchvision software is BSD-3-Clause; that software license does not itself establish rights to all underlying ImageNet training images. Review intended deployment rights separately for commercial use.
+Original code: existing MIT license. Material images/derived features: source CC BY-SA 4.0; microscopy CC BY 4.0; jute workbook CC BY 4.0; jute reference image licenses recorded separately. torchvision software is BSD-3-Clause; underlying pretrained-image rights are separate from its software license.

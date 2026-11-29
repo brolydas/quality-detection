@@ -1,0 +1,14 @@
+{
+  "frames": 60,
+  "display_fps": 10,
+  "scope": "Transformed-image software replay, not recorded extraction video or an accuracy test",
+  "median_analysis_ms": 163.447,
+  "raw_area_std_px2": 578.2717786646691,
+  "smoothed_area_std_px2": 236.05952791288286,
+  "area_std_reduction_percent": 59.17844573740298,
+  "window": 7,
+  "alpha": 0.25,
+  "source_author": "CSIRO",
+  "source_license": "CC-BY-3.0",
+  "note": "Display playback rate is not measured capture throughput. Smoothing trades responsiveness for lower variation."
+}

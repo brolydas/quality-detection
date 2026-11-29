@@ -1,31 +1,20 @@
-# Data acquisition and source decisions
+# Acquisition: actual fibres and natural materials
 
-The requested tools solve acquisition, not scientific labeling. A web photo containing banana fibers rarely tells us whether the sample meets a grade, which treatment was used, or what tensile strength was measured. Search-engine images were therefore not used as labeled training data.
+## Sources used
 
-## Sources examined
+1. Jhamz/BiodegradableFabricsDataset on Hugging Face, pinned revision b28a6a69fe406ef65dd74ff8841f994f10784aa3. The public converted Parquet files contain all 900 original JPEG byte streams. Each was checked against the repository LFS SHA-256 metadata before preparing compact images. The data card supplies six material labels and CC BY-SA 4.0, not quality grades.
+2. Zenodo 3384962, BTMFA.zip and BTCT.zip. Both original MD5 checksums matched the publisher record. All 96 actual microscopy views were retained. Blind identifiers were not converted into invented species/quality classes.
+3. CSIRO jute SEM and Fahad Faisal raw-jute bundle photograph via Wikimedia Commons original-file links. Licenses/attribution were verified on their file-description pages. An identifiable research user agent was used for downloading. No search-result image was assigned an unsupported quality label.
+4. nagesh kumart, Mendeley sckhb4fk2s v1. The public page identified the original XLSX. The page/content service exposed its public download location after direct metadata requests returned HTTP 403. The original 32,464-byte workbook was downloaded, preserved, and parsed; its 414 complete numeric rows were validated. No third-party training code was executed.
 
-1. Uploaded lotus monitoring study: image processing and filtering, not a pretrained ML grade model. Its data-availability section says data will be made available on request. No public lotus checkpoint or downloadable data was established from that paper.
-2. Uploaded textile SVM article: company-provided 500-image dataset; no reusable checkpoint was supplied in the attachment. We do not reproduce the article's metrics as our own.
-3. Uploaded three-page textile ML/DL article: conceptual CNN workflow and reported results; no reusable checkpoint or unambiguous data download in the supplied text.
-4. MVTec AD: established public dataset, official normal/test protocol and pixel masks; publisher explicitly states CC BY-NC-SA 4.0.
-5. Fabric Defects Object Detection Dataset, Figshare article 25546465: public metadata reports 720 images and four anomaly types with CC BY 4.0. It was not selected for this normal-only demonstration because a verified normal-reference subset was not established from its description.
-6. FabriD Mendeley vncdwps24r v5: prospective cotton-textile dataset; metadata was accessible, file API returned 403 in this environment. It was not downloaded or trained on.
-7. Banana fruit-quality datasets found in search: rejected because fruit ripeness is not fiber quality.
+The optional Scrapling source-discovery script remains available for parsing public source/download/license links. The public-page service used to locate the workbook rendered the actual spreadsheet table, and its original public download endpoint supplied the workbook bytes. Reverse API Engineer was reviewed but not needed: public files/APIs sufficed. No login, HAR capture, private endpoint or access-control bypass was used.
 
-## Acquisition actually performed
+## Rebuild derived data
 
-The historical publisher mydrive download links returned 404. Public mirror archives were downloaded from the pinned Hugging Face commit `dc1c313de9de1be8e41fe6818dc43caac8601efa`. The expected SHA-256 values were compared against the mirror's LFS metadata. These checks establish content identity to the selected mirror version, not a cryptographic publisher signature.
+Install the optional preparation dependencies with `pip install -e '.[prepare]'`. Obtain the pinned original material Parquet files from the public dataset's Parquet API, the two Zenodo archives, and the cited jute original images/workbook. Keep the source tree metadata in `tmp/hf_fabrics_tree.json`. `scripts/prepare_fibre_data.py` checks raw JPEG identities and reproduces the derived images/manifests. `prepare_workbook` in `fiber_quality.jute_properties` recreates the seeded tabular split from the source workbook.
 
-Original download sizes: wood 498,057,680 bytes; carpet 740,285,760 bytes. Both passed full SHA-256 verification. Source archives were safely extracted. The repository distributes only derived 224px images/masks and records original plus derived hashes in CSV manifests. See `DATA_CARD.md` for license and modification notices.
+For the ordinary user, all derived data, the workbook and fitted models are included; `scripts/bootstrap.py` is sufficient and needs no source download. All image and model hashes are verified by `scripts/validate_fibre_models.py`.
 
-## Scrapling
+## Excluded data
 
-`discover_sources.py` uses Scrapling's HTML `Selector` to extract candidate public dataset/download/license links from pages retrieved with an identifiable research user agent. The script consults robots.txt, records errors/disallowed sources, and rate-limits requests. It does not log in, evade access controls or automatically label images. Actual run results are in `reports/discovered_sources.json`; unavailable sources remain recorded rather than silently replaced.
-
-## Reverse API Engineer
-
-The requested repository's README was reviewed. Its documented workflow captures browser network traffic and generates a typed API client from a HAR. No such reverse engineering was needed or executed in this experiment because public file endpoints and documented metadata APIs were available. A future authorized portal investigation can use its documented setup; review the generated client, remove credentials from captures, and retain only reusable public schema/download logic.
-
-## Adding a new source
-
-Record canonical URL, authors, material identity, license/version, specimen IDs, physical measurement units and label meaning before adding images. Download with checksums and retain metadata. Deduplicate before splitting; keep all views and augmented crops of a physical sample in one split. Restrict train and normal calibration to expert-accepted images. Keep a previously untouched banana test batch for final evaluation.
+Jute leaf/pest/disease datasets were excluded because they do not label extracted-fibre quality. Wood/carpet data are not included in the current version. A publicly reusable raw-jute defect image dataset/checkpoint was not established from the source paper examined; commercial grade training remains a separate labeled-data task.

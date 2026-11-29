@@ -1,0 +1,35 @@
+{
+  "selected_model": "random_forest",
+  "features": [
+    "root_content_percent",
+    "defect_percent",
+    "bundle_strength_g_per_tex",
+    "fineness_tex"
+  ],
+  "targets": [
+    "yarn_tenacity_cN_per_tex",
+    "yarn_elongation_percent"
+  ],
+  "train_min": [
+    3.5,
+    0.33,
+    7.097791798107256,
+    1.8
+  ],
+  "train_max": [
+    19.01,
+    2.74,
+    27.22772277227723,
+    4.6
+  ],
+  "interval_halfwidth": [
+    0.3775368954374869,
+    0.23799118005133124
+  ],
+  "artifact_sha256": "cd942a194f4dfd54cabc9a1b35aa522003869a7ab27011e06e9367bc6b0ba61e",
+  "data_sha256": "0d04b8fe982e3913e5743802889edd1b0ae1e81fae90aedf667c284f9766026c",
+  "source_doi": "10.17632/sckhb4fk2s.1",
+  "license": "CC-BY-4.0",
+  "commercial_grade_validated": false,
+  "sklearn_version": "1.8.0"
+}

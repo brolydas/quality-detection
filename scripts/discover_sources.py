@@ -1,6 +1,6 @@
 """Discover public dataset links using Scrapling's parser, without assigning labels.
 
-The fitted models use the pinned MVTec manifests, never search results.
+The fitted models use the cited material/fibre manifests, never search results.
 No authentication, HAR capture, CAPTCHA bypass, or private endpoints are needed.
 """
 import argparse
@@ -11,8 +11,9 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 
-DEFAULT_URLS=['https://www.mvtec.com/research-teaching/datasets/mvtec-ad',
-              'https://data.mendeley.com/datasets/vncdwps24r/5']
+DEFAULT_URLS=['https://huggingface.co/datasets/Jhamz/BiodegradableFabricsDataset',
+              'https://zenodo.org/records/3384962',
+              'https://data.mendeley.com/datasets/sckhb4fk2s/1']
 
 
 def discover(url):

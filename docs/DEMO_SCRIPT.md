@@ -1,45 +1,37 @@
-# Five-minute professor demonstration
+# Professor demonstration: real jute and fibres
 
-## 0:00 - State the scope
+## 1. Show the calibrated jute image
 
-"My project goal is banana-fiber quality assessment. This demonstration implements the full visual anomaly pipeline on a public plant-based texture and textile benchmark. I fitted wood and carpet models. I have not yet validated banana grades."
+Open Fibre monitoring and click "Jute fibre - CSIRO SEM". Explain the source image, its visible 15 µm scale bar and the ROI that removes the annotation area. The app segments an explicitly selected convex bundle envelope. Show projected visible span (~70.87 µm), median envelope width (~28.47 µm), width variation, orientation and occupancy.
 
-## 0:40 - Show a real input
+"These are visible envelope measurements. The fibre crosses the image boundary, so the visible span is not full staple length. The bundle width is not an individual anatomical diameter or tex fineness."
 
-Start the local web app. Choose wood, click the `good` example, and explain the result. If this normal example triggers an anomaly, use it to explain the measured false-alarm rate; do not hide it. Then click `hole` or `scratch`. Show the input, fixed-scale heatmap, raw score and independently calibrated image threshold.
+## 2. Show actual longitudinal fibres
 
-"The model learns reference features from normal training surfaces. A local patch far from that reference memory raises an anomaly distance. The score is not a probability."
+Click a bast-fibre microscopy example. Explain Otsu color-background separation, component cleaning, skeletons, distance-transform widths and PCA alignment. The source is a blind hemp/nettle/flax collection; no species or quality labels have been invented. Without a verified scale, results stay in pixels. Cross-section pictures are shown as reference views, not interpreted as longitudinal fibre lengths.
 
-## 1:40 - Show evidence
+## 3. Connect to the lotus paper
 
-Open `reports/wood/metrics.json` and `predictions.csv`. Wood image AUROC is 0.9947; accuracy is 0.9620. At the fixed threshold there are 60 true positives, zero false negatives, 16 true negatives and three false positives. The test normal false-alarm rate is therefore 15.79%, even though calibration targeted 5% under exchangeability assumptions.
+Play `reports/fibres/jute_monitor_replay.mp4`. The video explicitly says it is a software replay of the real CSIRO image, not recorded extraction footage. Explain the camera/video pathway, segmentation and causal MA-DEMA filtering. Show raw/smoothed area in `monitoring.png` and the CSV. The artificial replay's variation reduction is not an industrial performance claim.
 
-Carpet image AUROC is 0.9579. At its fixed threshold: 80 true positives, nine false negatives, 25 true negatives and three false positives. Show per-defect failures for thread and metal contamination. Heatmaps have only about 18-20% pixel IoU; localization is coarse.
+A real local camera can be opened from the app. The live loop waits for each server result and plots raw/smoothed geometry. Camera calibration, hardware timing and extraction dynamics still need actual experiments.
 
-## 2:40 - Connect to the lotus paper
+## 4. Show material recognition
 
-"The lotus study measures visible geometry and stabilizes a time series with image processing and filtering. It does not supply the trained grade model we need. My project keeps geometric monitoring and signal smoothing separate from learned anomaly detection. The filter defaults are not transferred as proven banana settings."
+Choose Material identification and the held-out Hessian example. Explain that this is a real natural-fabric label, not loose-fibre quality. The frozen ResNet18 descriptor plus fitted linear classifier achieved 85% accuracy across six held-out material classes. Hessian was identified for 30/30 test images, but the model confused 27/30 cotton images with silk. Show the full confusion matrix; keep this limitation visible.
 
-## 3:20 - Demonstrate honest domain handling
+## 5. Show jute physical-property ML
 
-Upload an available banana-fiber photograph if one has been collected with permission. Select banana fiber. The app labels it `Exploratory / no grade`. If no real banana image is available, explain this guard without substituting a fruit image or a synthetic fiber photo.
+Choose Jute properties and load a held-out record. The four inputs are measured root content, defects, bundle strength and fineness. A Random Forest predicts yarn tenacity and elongation. It was selected against Ridge, RBF-SVR and a mean baseline using validation rows only. Held-out R² is 0.9351 for tenacity and 0.9105 for elongation.
 
-"A pretrained encoder transfers generic features. The normal reference memory and operating threshold must be fitted and tested on banana specimens."
+"These inputs require the stated physical measurement methods. I do not substitute pixel area for root/defect percentages, or apparent width for tex fineness. There is no paired image-to-strength training in this dataset."
 
-## 4:00 - Present the banana validation plan
+## Questions
 
-Describe controlled imaging, expert labels, specimen-level splits and a held-out batch. Separate visible contamination/uniformity targets from tensile strength and moisture. Explain that physical properties need physical measurements as labels, or additional sensors.
+**What was trained?** A material-label linear classifier on frozen ResNet features, and a jute property Random Forest. Geometry and smoothing are deterministic algorithms. CNN weights were not fine-tuned.
 
-## Likely questions
+**What parameters are considered?** Visible span, foreground/envelope area, apparent width median/P10/P90/CV, orientation, alignment, occupancy, edge density, connected components, branch fraction, brightness, CIELAB mean, texture variation and signal stability. Physical jute parameters are a distinct measured-input branch.
 
-**Did you train the CNN?** No. ImageNet ResNet18 features are frozen. I fitted normalization, a projected normal reference memory and calibration thresholds. This is a legitimate fitted anomaly model, not supervised fine-tuning.
+**Can it grade raw jute TD/W?** No validated grade is claimed. That needs an accepted rubric, physical inputs, expert-labeled real specimens and independent batch testing. The delivered pipeline makes these next experiments concrete.
 
-**Why wood?** It is a public plant-based texture with labeled anomalies and test masks. It proves the computational workflow. Raw banana fibers have a different geometry and image distribution.
-
-**Why not claim A/B/C grades?** No agreed banana grade rubric or labeled banana specimens were provided. Converting distance to grades would invent ground truth.
-
-**Can it run on a Raspberry Pi?** The exported encoder and CPU inference are ready for a board experiment, but Pi latency, memory, power and sustained performance have not been measured. Desktop timings cannot be used as board guarantees.
-
-**Why use a normal-only model?** Accepted fibers may be easier to collect than a complete catalog of defects. The model detects visual departures, but it still needs representative normal specimens and a defect-rich held-out validation study.
-
-**Can an image measure strength?** A visible proxy may correlate with strength, but a credible strength model needs paired mechanical test labels and independent validation.
+**Does it run in real time?** Camera/video input and causal logging are implemented. Desktop analysis times and a labelled replay are measured. No target-board or live extraction throughput is claimed until tested.

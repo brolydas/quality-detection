@@ -1,0 +1,62 @@
+{
+  "analysis": "visible_fibre_geometry_v2",
+  "segmentation": "grayscale_otsu_bright",
+  "threshold": 0.3222655951976776,
+  "input_size": [
+    1200,
+    732
+  ],
+  "roi": [
+    0,
+    0,
+    1200,
+    620
+  ],
+  "analysis_size": [
+    1200,
+    620
+  ],
+  "geometry_target": "convex_bundle_envelope",
+  "resize_scale": 1,
+  "foreground_area_px2": 573044.0,
+  "occupancy_percent": 77.02204301075268,
+  "visible_centerline_length_px": 740.2132034355966,
+  "projected_span_px": 1204.7680955569963,
+  "projected_width_px": 488.97161099711184,
+  "component_count": 1,
+  "median_apparent_width_px": 484.0,
+  "width_p10_px": 478.0,
+  "width_p90_px": 490.5686481961792,
+  "width_cv_percent": 0.9923605767089513,
+  "orientation_deg": 179.30230982557796,
+  "alignment_index": 0.7257551907308474,
+  "edge_density_percent": 11.086693548387098,
+  "skeleton_branch_fraction": 0.0,
+  "brightness_mean": 0.4477972686290741,
+  "lab_mean": [
+    47.35899353027344,
+    -0.0013345249462872744,
+    0.0025347894988954067
+  ],
+  "intensity_texture_std": 0.19479498267173767,
+  "border_censored": true,
+  "microns_per_pixel": 0.058823529411764705,
+  "physical_calibration_available": true,
+  "commercial_grade": null,
+  "mechanical_strength": null,
+  "fineness_tex": null,
+  "root_mass_percent": null,
+  "warnings": [
+    "Convex bundle envelope selected: internal gaps are filled; area and width describe the envelope, not individual strands.",
+    "Foreground touches ROI boundary: visible length is cropped, not total staple length."
+  ],
+  "latency_ms": 855.051,
+  "note": "Apparent mask/bundle width and visible span only; no validated jute defect percentage or commercial grade.",
+  "visible_centerline_length_um": 43.54195314327039,
+  "projected_span_um": 70.86871150335273,
+  "projected_width_um": 28.763035941006578,
+  "median_apparent_width_um": 28.470588235294116,
+  "width_p10_um": 28.11764705882353,
+  "width_p90_um": 28.8569793056576,
+  "foreground_area_um2": 1982.8512110726645
+}

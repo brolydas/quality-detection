@@ -1,0 +1,48 @@
+{
+  "analysis": "visible_fibre_geometry_v2",
+  "segmentation": "border_color_distance_otsu",
+  "threshold": 0.4090810716152191,
+  "input_size": [
+    1037,
+    786
+  ],
+  "roi": null,
+  "analysis_size": [
+    1037,
+    786
+  ],
+  "resize_scale": 1,
+  "foreground_area_px2": 156393.0,
+  "occupancy_percent": 19.187394642502227,
+  "visible_centerline_length_px": 1782.1930009000664,
+  "projected_span_px": 869.9662858628021,
+  "projected_width_px": 1098.7939440291416,
+  "component_count": 7,
+  "median_apparent_width_px": 48.16637831516918,
+  "width_p10_px": 16.0,
+  "width_p90_px": 122.14745187681976,
+  "width_cv_percent": 68.24865189387748,
+  "orientation_deg": 94.86102741975928,
+  "alignment_index": 0.3553432218873382,
+  "edge_density_percent": 2.432025244085871,
+  "skeleton_branch_fraction": 0.07665505226480836,
+  "brightness_mean": 0.7005634307861328,
+  "lab_mean": [
+    72.39179229736328,
+    10.73605728149414,
+    -3.968533515930176
+  ],
+  "intensity_texture_std": 0.2919533848762512,
+  "border_censored": true,
+  "microns_per_pixel": null,
+  "physical_calibration_available": false,
+  "commercial_grade": null,
+  "mechanical_strength": null,
+  "fineness_tex": null,
+  "root_mass_percent": null,
+  "warnings": [
+    "Foreground touches ROI boundary: visible length is cropped, not total staple length."
+  ],
+  "latency_ms": 504.549,
+  "note": "Apparent mask/bundle width and visible span only; no validated jute defect percentage or commercial grade."
+}

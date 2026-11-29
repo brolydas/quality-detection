@@ -95,6 +95,6 @@ def test_api_rejects_invalid_file_and_category_without_inference():
     from fiber_quality.api import app
     client=TestClient(app)
     assert client.get('/health').status_code==200
-    assert client.get('/api/samples?category=../../').status_code==400
-    response=client.post('/api/predict',files={'file':('bad.png',b'invalid','image/png')})
+    assert client.get('/api/sample/unknown').status_code==404
+    response=client.post('/api/analyze',files={'file':('bad.png',b'invalid','image/png')})
     assert response.status_code==400

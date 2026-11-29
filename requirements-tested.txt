@@ -1,11 +1,13 @@
-# Exact versions observed in the tested Linux/Python 3.12 environment.
-# For CPU torch builds, use --extra-index-url https://download.pytorch.org/whl/cpu
+# Tested Linux/Python 3.12 versions; CPU torch uses https://download.pytorch.org/whl/cpu
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
 numpy==2.3.5
 scipy==1.17.0
 scikit-learn==1.8.0
 pillow==13.0.0
+scikit-image==0.26.0
+openpyxl==3.1.5
+joblib==1.5.3
 fastapi==0.141.1
 uvicorn==0.52.1
 python-multipart==0.0.32
@@ -14,4 +16,6 @@ pytest==9.2.0
 httpx==0.28.1
 reportlab==4.4.9
 pymupdf==1.26.6
+pyarrow==26.0.1
+opencv-python-headless==5.1.0.95
 scrapling==0.5.1

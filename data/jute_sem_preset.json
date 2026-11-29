@@ -1,0 +1,21 @@
+{
+  "image": "data/processed/references/jute_sem.jpg",
+  "roi": [
+    0,
+    0,
+    1200,
+    620
+  ],
+  "segmentation": "bright",
+  "microns_per_pixel": 0.058823529411764705,
+  "scale_bar_bbox": [
+    412,
+    639,
+    255,
+    15
+  ],
+  "scale_bar_label_um": 15,
+  "scale_source": "CSIRO original image; rectangular bar component, verified visually",
+  "note": "Only visible bundle geometry, with image-edge censoring; not true staple length or tex fineness.",
+  "bundle_envelope": true
+}

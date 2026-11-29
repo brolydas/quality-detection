@@ -1,0 +1,87 @@
+{
+  "dataset_rows": 414,
+  "split_counts": {
+    "train": 248,
+    "validation": 83,
+    "test": 83
+  },
+  "selected_model": "random_forest",
+  "features": [
+    "root_content_percent",
+    "defect_percent",
+    "bundle_strength_g_per_tex",
+    "fineness_tex"
+  ],
+  "targets": [
+    "yarn_tenacity_cN_per_tex",
+    "yarn_elongation_percent"
+  ],
+  "validation_results": {
+    "mean_baseline": {
+      "yarn_tenacity_cN_per_tex": {
+        "mae": 0.9076688598260892,
+        "rmse": 1.128901407047551,
+        "r2": -0.00022468421501398161
+      },
+      "yarn_elongation_percent": {
+        "mae": 0.5322433815980656,
+        "rmse": 0.7431792216223089,
+        "r2": -0.010892619069262643
+      }
+    },
+    "ridge": {
+      "yarn_tenacity_cN_per_tex": {
+        "mae": 0.5340780187770009,
+        "rmse": 0.7234672593470638,
+        "r2": 0.5892067459405546
+      },
+      "yarn_elongation_percent": {
+        "mae": 0.38705043935607775,
+        "rmse": 0.593129243609941,
+        "r2": 0.3561027327000146
+      }
+    },
+    "random_forest": {
+      "yarn_tenacity_cN_per_tex": {
+        "mae": 0.18366064226479697,
+        "rmse": 0.2736183847599888,
+        "r2": 0.9412407709351815
+      },
+      "yarn_elongation_percent": {
+        "mae": 0.1381513525930824,
+        "rmse": 0.2800496360534259,
+        "r2": 0.856455045099964
+      }
+    },
+    "svr_rbf": {
+      "yarn_tenacity_cN_per_tex": {
+        "mae": 0.34535646091472505,
+        "rmse": 0.4775996253989724,
+        "r2": 0.8209750774762948
+      },
+      "yarn_elongation_percent": {
+        "mae": 0.24590623593997915,
+        "rmse": 0.3894912577911319,
+        "r2": 0.7223399889855768
+      }
+    }
+  },
+  "test_results": {
+    "yarn_tenacity_cN_per_tex": {
+      "mae": 0.204130614501726,
+      "rmse": 0.2755756497132389,
+      "r2": 0.9350920177
+    },
+    "yarn_elongation_percent": {
+      "mae": 0.13415701628529975,
+      "rmse": 0.20346983022461976,
+      "r2": 0.9105214649372713
+    }
+  },
+  "interval_note": "90% validation-residual interval; model selection reused this set, so coverage is exploratory, not guaranteed.",
+  "test_interval_coverage": {
+    "yarn_tenacity_cN_per_tex": 0.8554216867469879,
+    "yarn_elongation_percent": 0.8674698795180723
+  },
+  "note": "Experimental row holdout; batch/specimen IDs were not supplied. Inputs are measured values, not image-derived substitutes."
+}

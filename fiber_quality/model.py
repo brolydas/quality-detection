@@ -1,4 +1,4 @@
-"""Frozen deep patch embeddings and a fitted normal-reference memory bank.
+"""Frozen deep embeddings and optional normal-reference fitting for future fibres.
 
 This is a PatchCore-inspired baseline, not a reproduction of published PatchCore.
 The ResNet weights stay frozen. Fitting learns feature normalization, a reference

@@ -1,11 +1,7 @@
 {
-  "device": "CPU",
-  "encoder": "bundled TorchScript",
-  "domain": "wood",
-  "samples": 30,
-  "median_ms": 34.400000000000006,
-  "p95_ms": 43.82649999999999,
-  "peak_process_rss_mib": 424.82421875,
-  "scope": "fresh inference-only process; one model loaded, one warm-up; excludes network and camera; desktop host only",
-  "processor": "x86_64"
+  "material_cpu_median_ms": 116.83,
+  "material_cpu_p95_ms": 171.8565,
+  "native_jute_geometry_median_ms": 915.588,
+  "peak_process_rss_mib": 604.3515625,
+  "scope": "Desktop CPU process after warmup; no camera/network/capture/target-board claim."
 }

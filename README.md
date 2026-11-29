@@ -1,39 +1,41 @@
-# Fiber Quality Lab
+# Jute & Fibre Analysis Lab
 
-**A working, fitted computer-vision demonstration for a proposed banana-fiber quality project.**
+**Real jute/fibre monitoring, natural-material identification, and measured-property ML.**
 
-The repository includes two fitted anomaly models, an offline frozen deep encoder, a complete derived research dataset, test predictions, a web demo, command-line tools, and a detailed report. No GPU or API key is needed for inference. Setup needs Python packages; runtime inference needs no internet.
+This version focuses on actual fibres and their materials. The former wood/carpet demonstration is retained only in Git history. The current application has three working paths:
 
-**What is demonstrated:** normal/anomalous surface inspection on plant-based **wood** and **carpet textile** images from MVTec AD. **What remains to be developed:** validated quality grading of raw banana fibers. Wood is a plant-based texture proxy, not a substitute for raw banana fiber. Carpet composition is not assumed to be plant-based.
+1. **Fibre monitoring:** segment real jute/bast-fibre images, measure visible geometry, show overlays, and smooth camera/video measurement signals.
+2. **Material identification:** identify Abaca, Cotton, Hessian, Linen, Silk and Wool using a fitted image classifier. Hessian is a source material label associated with jute cloth, not a chemical composition certificate.
+3. **Jute property prediction:** use four physically measured fibre parameters to predict yarn tenacity and elongation with a trained Random Forest.
 
-Prepared for **Monu Prakash Nagar · 24118066**.
+Prepared for **Monu Prakash Nagar · 24118066**. Detailed parameter definitions, units, model choices and limitations: [report](docs/REPORT.md).
 
 ## Measured results
 
-These are measurements from this implementation, not numbers copied from a paper. Image AUROC measures ranking and must not be described as accuracy. Thresholds were fixed using normal calibration images before evaluating test labels.
+| Task | Actual data and test | Measured result |
+|---|---|---|
+| Natural-material identification | 900 real fabric images; 180 held-out image indices | 85.00% accuracy; macro-F1 0.8119 |
+| Hessian identification | 30 held-out Hessian images within that dataset | 30/30 identified; not external jute validation |
+| Jute yarn tenacity | 414 published jute records; 83 held-out rows | R² 0.9351; MAE 0.2041 cN/tex |
+| Jute yarn elongation | Same 83 held-out rows | R² 0.9105; MAE 0.1342 percentage points |
+| Calibrated jute image | Real CSIRO SEM; 15 µm scale bar | Visible envelope span 70.87 µm; median envelope width 28.47 µm |
 
-| Domain | Training / calibration / test images | Image AUROC | Accuracy | F1 | Test normal false alarms | Pixel IoU |
-|---|---:|---:|---:|---:|---:|---:|
-| Wood | 197 / 50 / 79 | 99.47% | 96.20% | 97.56% | 3/19 = 15.79% | 18.34% |
-| Carpet | 224 / 56 / 117 | 95.79% | 89.74% | 93.02% | 3/28 = 10.71% | 19.79% |
+The material classifier confuses **27/30 held-out cotton images with silk**. Physical specimen IDs are unavailable, so its evaluation is within-source image-block testing, not independent-cloth validation. The calibrated jute dimensions describe a cropped bundle envelope, not total staple length or individual-fibre diameter. No image-based commercial jute grade or raw-fibre defect classifier is claimed.
 
-Wood detected 60/60 anomalous test images. Carpet detected 80/89. Heatmaps are coarse: high image AUROC does not imply precise defect segmentation. A nominal 5% calibration false-alarm target did **not** produce 5% empirical test false alarms. See the report for small-sample and distribution-shift limitations.
+![Material evaluation](reports/materials/evaluation.png)
 
-![Held-out wood evaluation](reports/wood/evaluation.png)
+## Run the application
 
-## Run the professor demo
-
-Python 3.12 is recommended. Tested with CPU PyTorch 2.15.0 and torchvision 0.29.2 on Linux. Create and activate a virtual environment first.
+Use Python 3.12. Inference needs no internet or API key after setup. The repository includes the frozen encoder, fitted models, complete derived data shards and the original small jute workbook.
 
 ```bash
-git clone https://github.com/brolydas/quality-detection.git
+git clone --depth 1 https://github.com/brolydas/quality-detection.git
 cd quality-detection
 python -m venv .venv
 # Linux / macOS:
 source .venv/bin/activate
 # Windows PowerShell instead:
 # .venv\Scripts\Activate.ps1
-
 python -m pip install --upgrade pip
 python -m pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[dev]"
@@ -41,121 +43,80 @@ python scripts/bootstrap.py
 python -m fiber_quality.cli serve
 ```
 
-Open **http://127.0.0.1:8000**. Click the provided held-out examples. Upload an image or capture one camera frame. The UI reports anomaly distance, threshold, heatmap, and JSON export. Selecting banana fiber labels the result **exploratory / unvalidated**, with no quality grade.
+Open **http://127.0.0.1:8000**. Try the calibrated CSIRO jute example, longitudinal bast-fibre microscopy, a held-out Hessian material image and a held-out jute property record. Camera mode supports single-frame inspection and a sequential live measurement loop. Camera hardware was not available for validation.
 
-The repository includes the 11.25 MB frozen encoder and 25 checksummed dataset shards. Bootstrap verifies and unpacks them. It does not retrain or download the original 1.24 GB archives. The normal-reference model files are about 1.6 MB each.
+## Parameters considered for fibre analysis
 
-## Architecture
+| Parameter | Implemented approach | Units / interpretation |
+|---|---|---|
+| Foreground area / occupancy | Color-background distance or grayscale Otsu; morphology | px² and %, or µm² with scale; projected visible area |
+| Visible span / centerline extent | PCA projection; skeleton graph geodesic | px or µm; edge-censored if the fibre leaves the ROI |
+| Apparent width distribution | Skeleton plus Euclidean distance transform | Median/P10/P90 in px or µm; mask/bundle proxy |
+| Width uniformity | Width coefficient of variation | %; depends on segmentation and geometry target |
+| Alignment / orientation | PCA eigenvalues and major axis | Index [0,1] and degrees; visible arrangement only |
+| Structural detail | Canny edges, components, skeleton branch fraction | Diagnostic pixel features; not labeled defect categories |
+| Color / texture | Mean brightness, CIELAB mean, intensity standard deviation | Camera-dependent appearance; not calibrated lustre or reflectance |
+| Signal stability | Causal moving average followed by DEMA | Raw/smoothed area and width; smoothing introduces lag |
+| Root content, defects, bundle strength, fineness | Operator-supplied physical measurements | Four inputs to the trained jute property model |
 
-```mermaid
-flowchart TD
-    A[Camera or dataset image] --> B[RGB and 224px resize]
-    B --> C[Frozen ResNet18 patch embeddings]
-    C --> D[Normal reference memory]
-    D --> E[Anomaly map and image distance]
-    E --> F[Independent calibration threshold]
-    F --> G[Web result and human review]
+The report explicitly identifies which parameters are measured from images, which need scale calibration, and which require physical tests. Camera occupancy cannot substitute for standardized root content/defect percentages, tex fineness or tested bundle strength.
+
+## Terminal examples
+
+```bash
+python -m fiber_quality.cli fibres --image data/processed/references/jute_sem.jpg --mode bright --roi 0,0,1200,620 --microns-per-pixel 0.058823529411764705 --bundle-envelope --output outputs/jute-sem
+python -m fiber_quality.cli material --image data/processed/materials/Hessian/Hessian_120.jpg
+python -m fiber_quality.cli jute --root 10 --defect 1.5 --strength 19 --fineness 3.2
 ```
 
-The encoder uses pretrained ResNet18 layer2/layer3 features. Training learns normalization and a 4,096-patch normal reference bank after a seeded 96-dimensional projection. Nearest-reference distances form a smoothed 224px heatmap. The largest heatmap value is the image score. Calibration uses independent normal images. This is **PatchCore-inspired**, with random memory sampling; it does not reproduce published PatchCore or its benchmark results.
+The jute SEM source contains a 255-pixel bar labelled 15 µm. The preset excludes the annotation area from analysis. Do not reuse that calibration for another camera/image scale. Bast-fibre examples without a verified scale remain in pixels.
 
-## Reproduce fitting and evaluation
-
-The bundled images are the exact 224px PNG inputs used in the recorded experiment. Hashes, original-image hashes, masks, group IDs, and split assignments are in the manifests.
+## Reproduce the models and checks
 
 ```bash
 python scripts/bootstrap.py
-python -m fiber_quality.cli train --manifest data/wood_manifest.csv --output outputs/refit-wood
-python -m fiber_quality.cli evaluate --manifest data/wood_manifest.csv --model outputs/refit-wood --output outputs/refit-wood-eval
-python -m fiber_quality.cli train --manifest data/carpet_manifest.csv --output outputs/refit-carpet
-python -m fiber_quality.cli evaluate --manifest data/carpet_manifest.csv --model outputs/refit-carpet --output outputs/refit-carpet-eval
+python -m fiber_quality.cli train-materials
+python -m fiber_quality.cli train-jute
 python -m pytest -q
+python scripts/test_api_integration.py
+python scripts/validate_fibre_models.py
+python scripts/build_report.py
 ```
 
-To rebuild the derived dataset from source archives:
+Re-fitting overwrites the corresponding local fitted model and results. Source data hashes and split assignments are retained in CSV manifests. scikit-learn is pinned to 1.8.0 for the bundled trusted Random Forest artifact. Do not load untrusted uploaded joblib/pickle models.
 
-```bash
-python -m fiber_quality.cli prepare --category wood
-python -m fiber_quality.cli prepare --category carpet
-```
+**Material model:** frozen ResNet18 layer2/layer3 patch features; five 224px crops; pooled 1,536-dimensional descriptor; standardized multinomial logistic regression. C is selected on validation data only. Data are reduced to a maximum 768px side for the compact demonstration, while raw fibre measurements use native ROI detail up to the analysis cap.
 
-Preparation downloads checksum-pinned archives from a public Hugging Face mirror, validates them, extracts safely, resizes all images and masks, and recreates the seeded manifests. The historical publisher mydrive links returned 404 during this work. Publisher attribution and the original MVTec license still apply to the mirror and derived dataset.
+**Jute model:** compare mean baseline, Ridge, RBF-SVR and Random Forest on validation data; select by mean standardized MAE of two targets. Selected Random Forest: 300 trees, minimum leaf size 2, seed 42. Fit/validation/test = 248/83/83. Predicted residual intervals are exploratory because the same validation set selected the model.
 
-## Predict from the terminal
-
-```bash
-python -m fiber_quality.cli predict --image data/processed/wood/test/hole/000.png --model models/wood --material wood --output outputs/wood-example
-python -m fiber_quality.cli predict --image your-banana-fiber.jpg --model models/wood --material banana --exploratory --output outputs/banana-exploration
-```
-
-The second command produces an exploratory distance and heatmap; it does not establish banana-fiber quality. A domain declaration is provided by the operator. Basic exposure/detail checks cannot reliably detect unknown material automatically.
-
-## Adapt to real banana fibers
-
-1. Define quality with a textile expert: visible contamination, discoloration, damage, bundle uniformity; keep tensile strength, moisture and chemical properties as separate measured targets.
-2. Collect independent physical specimens across batches, suppliers, extraction settings and imaging days. Photograph with a scale, fixed camera, diffuse light, and a uniform background.
-3. Give every view/crop/frame of the same specimen the same `group_id`. Label accepted normal samples with `0` and visible anomalies with `1`. Record physical measurements separately.
-4. Import the images, fit a banana-domain normal memory, and evaluate completely held-out specimens. Obtain at least 19 independent normal calibration specimens for the default quantile; substantially more are recommended.
-5. Validate grades and operating thresholds against expert labels and physical tests before asserting a banana quality result.
-
-Example input CSV:
-
-```csv
-path,group_id,label,split
-photos/b001_view1.jpg,batch01_specimen001,0,train
-photos/b002_view1.jpg,batch01_specimen002,0,calibration
-photos/b003_view1.jpg,batch02_specimen003,1,test
-```
-
-The three-row example illustrates the schema only; it is too small to train/calibrate. All splits must be supplied, or none; automatic grouping requires at least 30 normal specimen groups and reserves anomalous specimens for testing. Use at least 100 normal independent specimens as a practical pilot target.
-
-```bash
-python -m fiber_quality.cli import-custom --csv banana_labels.csv --domain banana --output data/banana_manifest.csv
-python -m fiber_quality.cli train --manifest data/banana_manifest.csv --output models/banana
-python -m fiber_quality.cli evaluate --manifest data/banana_manifest.csv --model models/banana --output outputs/banana-eval
-python -m fiber_quality.cli predict --image new-banana.jpg --model models/banana --material banana
-```
-
-The web UI intentionally exposes only the two measured proxy models. Custom banana models run through the CLI until a banana validation study is completed. Binary anomaly fitting is implemented; supervised A/B/C grade learning is a future extension requiring a defined grade rubric and real labels.
-
-## Video and isolated-fiber monitoring
+## Video monitoring
 
 ```bash
 python -m pip install -e ".[camera]"
-python scripts/monitor_video.py --source clip.mp4 --model models/wood --material wood --output outputs/video.csv
+python scripts/monitor_video.py --source your-extraction-video.mp4 --mode bright --output outputs/fibre-signals.csv
+# --source 0 selects a local camera
 ```
 
-Source `0` selects a local camera. The script logs raw frame anomaly scores and causal MA-DEMA smoothing. It never controls an extraction machine. The uploaded lotus study inspired the separate monitoring component; its numerical filter settings are not assumed optimal for banana fibers. `visible_geometry` offers experimental foreground area and projected span estimates for isolated fibers on a uniform background; physical units require `pixels_per_mm` calibration.
+The monitor logs raw/smoothed area and apparent width, occupancy, orientation, source timestamps and processing latency. It does not actuate machinery. Filter defaults are demonstration settings, not proven optimal jute extraction settings.
 
-## Dataset discovery tools requested
+[Included jute replay](reports/fibres/jute_monitor_replay.mp4) uses the real CSIRO image with injected lighting/position changes. It is explicitly labelled **software replay, not extraction footage**. Playback at 10 FPS is not a measured capture-throughput claim.
 
-[Scrapling](https://github.com/D4Vinci/Scrapling) powers the optional public-page link discovery script:
+## Actual datasets and provenance
+
+- **900 natural-material images:** Jhamz/BiodegradableFabricsDataset, revision b28a6a69fe406ef65dd74ff8841f994f10784aa3. Six material classes. CC BY-SA 4.0. Original bytes were verified against source LFS hashes before derivation.
+- **96 real bast-fibre micrographs:** Waudby, Thompson and Evans, Zenodo 3384962. Longitudinal and cross-section views of a blind hemp/nettle/flax fibre collection. CC BY 4.0. Species/quality labels were not inferred from blind file numbers.
+- **Jute reference images:** CSIRO jute SEM, CC BY 3.0; Fahad Faisal raw-jute bundle photograph, CC BY-SA 3.0. Geometry/reference use only; no quality labels.
+- **414 jute property records:** nagesh kumart, DOI 10.17632/sckhb4fk2s.1, CC BY 4.0. Original XLSX retained in `data/sources/`.
+
+See [data card](data/DATA_CARD.md), [model card](models/MODEL_CARD.md), [acquisition notes](docs/DATA_ACQUISITION.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Original code retains the repository MIT license; dataset-specific licenses apply to their files.
+
+## Adaptation to raw jute quality labels
+
+The current raw-fibre branch measures geometry and appearance. It has not learned specific root/defect categories from jute images. To develop that branch, collect accepted/defective jute specimens with expert labels and retain specimen/batch IDs. Use the generic group-safe importer and normal-reference fitting, or develop supervised detection/segmentation after annotations exist.
 
 ```bash
-python -m pip install -e ".[scrape]"
-python scripts/discover_sources.py --url https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+python -m fiber_quality.cli import-custom --csv expert_jute_labels.csv --domain jute --output data/jute_manifest.csv
+python -m fiber_quality.cli train-anomaly --manifest data/jute_manifest.csv --output models/jute_anomaly
 ```
 
-Discovery never assigns quality labels or silently adds scraped images to training. Source availability, license, specimen IDs, label meaning, and file hashes require review.
-
-[Reverse API Engineer](https://github.com/kalil0321/reverse-api-engineer) was reviewed. Its browser/HAR-to-client workflow is useful if a future authorized dataset portal lacks a documented download API. It is **not required or executed** here: the sources already provide public files/APIs. No hidden endpoints, login captures, or generated API clients are needed for this experiment. See [data acquisition notes](docs/DATA_ACQUISITION.md).
-
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `fiber_quality/model.py` | Encoder, feature fitting, calibrated scoring and scope checks |
-| `fiber_quality/data.py` | Checksummed acquisition, preprocessing, custom import and leakage checks |
-| `fiber_quality/pipeline.py` | Fit, evaluation, bootstrap confidence interval, figures and CSV evidence |
-| `fiber_quality/api.py`, `static/` | Local web UI and FastAPI endpoints |
-| `fiber_quality/signals.py` | Experimental segmentation and causal signal smoothing |
-| `models/` | Frozen encoder, fitted banks, metadata and model card |
-| `data/packs/`, `data/*_manifest.csv` | Complete derived dataset, masks and experiment splits |
-| `reports/wood/`, `reports/carpet/` | Metrics, all test predictions and evaluation figures |
-| `docs/REPORT.md` | Detailed methods, evidence, limitations and banana development plan |
-| `docs/DEMO_SCRIPT.md` | Professor presentation walkthrough and questions |
-| `tests/` | Leakage, invalid-input, domain, artifact and calibration checks |
-
-## License and permitted claims
-
-Existing repository MIT license applies to original project code. **MVTec images, masks and derived dataset shards use CC BY-NC-SA 4.0**, with non-commercial restriction, attribution and share-alike obligations. Fitted normal-memory banks encode the dataset; treat them conservatively under the same non-commercial/share-alike research terms. The frozen encoder derives from torchvision pretrained weights; see `models/MODEL_CARD.md` and `THIRD_PARTY_NOTICES.md`. This is a research demonstration, not a production inspection certificate.
+The lotus paper informs the monitoring structure: image acquisition, ROI segmentation, geometric signal extraction and causal smoothing. It does not supply a transferable trained jute quality model. Commercial grade validation, calibrated lustre, tensile testing and actual target-board/camera throughput remain separate validation tasks.

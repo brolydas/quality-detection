@@ -1,22 +1,35 @@
 {
-  "wood": {
-    "decision": "anomaly",
-    "anomaly_score": 56.80994415283203,
-    "latency_ms": 168.55,
-    "grade": null,
-    "domain_match": true
+  "jute_geometry": {
+    "median_apparent_width_um": 28.470588235294116,
+    "projected_span_um": 70.86871150335273,
+    "commercial_grade": null,
+    "border_censored": true
   },
-  "carpet": {
-    "decision": "anomaly",
-    "anomaly_score": 23.89219856262207,
-    "latency_ms": 65.69,
-    "grade": null,
-    "domain_match": true
+  "hessian": {
+    "predicted_material": "Hessian",
+    "maximum_softmax_score": 0.827312643363161,
+    "quality_grade": null
   },
-  "banana_scope_guard": {
-    "decision": "unvalidated",
-    "grade": null,
-    "banana_validated": false,
-    "domain_match": false
+  "unscaled_fibre_pixels_only": true,
+  "jute_properties": {
+    "predictions": {
+      "yarn_tenacity_cN_per_tex": 10.02018467006858,
+      "yarn_elongation_percent": 8.512153208552522
+    },
+    "exploratory_intervals": {
+      "yarn_tenacity_cN_per_tex": [
+        9.642647774631094,
+        10.397721565506068
+      ],
+      "yarn_elongation_percent": [
+        8.274162028501191,
+        8.750144388603854
+      ]
+    },
+    "model": "random_forest",
+    "warnings": [],
+    "commercial_grade": null,
+    "inputs_source": "operator_supplied_measured_fibre_properties",
+    "note": "Not an image-to-strength model. Residual intervals are exploratory."
   }
 }

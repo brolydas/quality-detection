@@ -1,36 +1,36 @@
-# Dataset card
+# Data card: actual jute, fibres and natural materials
 
-## Identity and provenance
+## 1. Natural-material images
 
-- Publisher: MVTec Software GmbH; Bergmann, Fauser, Sattlegger and Steger, CVPR 2019.
-- Canonical source: https://www.mvtec.com/research-teaching/datasets/mvtec-ad
-- Download mirror: https://huggingface.co/datasets/XavierZXY/MvT-tar/tree/dc1c313de9de1be8e41fe6818dc43caac8601efa
-- Categories used: wood (plant-based texture) and carpet (textile; composition not assumed).
-- License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-nc-sa/4.0/
-- Original files are checksum-pinned in `fiber_quality/data.py`. `PROVENANCE.json` in the unpacked category records all modifications.
-- Derived dataset: 723 RGB images resized to 224x224 with bilinear interpolation; test masks resized with nearest-neighbor interpolation. No generated images, no synthetic defects, no banana or lotus images.
+Source: https://huggingface.co/datasets/Jhamz/BiodegradableFabricsDataset , commit b28a6a69fe406ef65dd74ff8841f994f10784aa3. Authors: J. G. Gutierrez and J. F. Villaverde; cite their ELTICOM 2025 paper, DOI 10.1109/ELTICOM67568.2025.11335994. License: CC BY-SA 4.0 according to the author's dataset card.
 
-## Counts
+900 original 2560x1440 images, six classes of 150: Abaca, Cotton, Hessian, Linen, Silk, Wool. Material labels are inherited from the source, not inferred by scraping. Hessian is not proof of chemically pure jute. Optical distance/configuration and repeated cloth views can affect recognition.
 
-| Category | Train normal | Calibration normal | Test normal | Test anomaly | Total images |
-|---|---:|---:|---:|---:|---:|
-| wood | 197 | 50 | 19 | 60 | 326 |
-| carpet | 224 | 56 | 28 | 89 | 397 |
+Changes: RGB conversion, maximum 1024px Lanczos reduction/JPEG94 then maximum 768px Lanczos/JPEG88 chroma-subsampled compact release. The exact two-stage derivation is implemented in `scripts/prepare_fibre_data.py`. Source JPEG bytes in the public Parquet conversion were checked against the original repository's LFS SHA-256 values. The released processed files have their own hashes.
 
-All publisher training images are normal. We reserve 20% of that training set for calibration with NumPy seed 42. The publisher test set remains unchanged. Masks never enter encoder fitting, normalization, bank sampling, projection or threshold selection.
+Per class, source indices 0-89 fit (90), 90-119 validate (30), 120-149 test (30), giving 540/180/180 images. Ten-image contiguous acquisition blocks never cross splits. Source sequence is used as an acquisition-block proxy; actual specimen identifiers are unavailable. Repeated views may still show the same cloth. Do not describe this split as independent-specimen or external validation. No source class denotes good/bad quality.
 
-## Labels and split semantics
+## 2. Bast-fibre microscopy
 
-`label=0` means the publisher's defect-free `good` folder. `label=1` means a publisher anomaly folder. This does not mean high/low banana fiber quality. `defect` retains the original folder name for evaluation breakdowns; the model does not classify defect type.
+Source: Waudby, Denis B.; Thompson, Gillian B.; Evans, Adrian A. (2019), "Fibre Identification Blind Test dataset: Images of longitudinal and cross-section views of hemp, nettle, and flax fibres", https://doi.org/10.5281/zenodo.3384962 . CC BY 4.0.
 
-The CSV records paths, domain, split, labels, original SHA-256, processed SHA-256, mask path and image-source group ID. The validator rejects group or exact-content overlap across splits. MVTec does not supply physical specimen identities here; image-level groups cannot establish specimen independence. Bootstrap confidence intervals therefore describe image resampling only.
+Two source archives: BTMFA.zip (47 longitudinal images; MD5 f03521a9d4721c4353ca744b52881cd4) and BTCT.zip (49 cross-section images; MD5 c8d9d2d87e46e59cc6175355b88a81b0). All 96 TIFFs were converted to lossless RGB PNG at native pixel dimensions. Original names/group numbers are retained in the manifest. No species, defect, quality or scale labels were invented from the blind identifiers. The images demonstrate measurement, not supervised fibre grading. Longitudinal span/width methods should not be interpreted as anatomical cross-section measurements when viewing a section image.
 
-## Distribution and reconstruction
+## 3. Real jute reference images
 
-`packs.json` lists 25 independent checksummed tar.gz shards containing all derived images, masks and provenance. `python scripts/bootstrap.py` reconstructs `data/processed/`. For original high-resolution data, run `prepare` and retain source attribution. Raw archives are not stored in Git.
+- CSIRO, "CSIRO ScienceImage 8271 Jute fibre.jpg", SEM, 1200x732. CC BY 3.0. https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_8271_Jute_fibre.jpg . Original image retained. For the analysis preset only, ROI [0,0,1200,620] removes scale annotation; the visible 15 µm bar spans 255 original pixels, giving 15/255 µm/px. Geometry uses a convex bundle envelope and marks edge censoring. The preset is not a calibration for a new camera.
+- Fahad Faisal, "SilkRoad BD..Raw jute of Faridpur.JPG", 661x520, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:SilkRoad_BD..Raw_jute_of_Faridpur.JPG . Original image retained. It depicts piled bundles in a real scene and is a reference/challenging-background example, not an isolated-fibre benchmark or labeled quality sample.
 
-The lower resolution makes the demo compact, but can erase thin or subtle defects. Scores are only comparable to this experiment when the same preprocessing and model are used. Tiny fibers and real extraction backgrounds need a dedicated banana dataset, higher resolution or tiling, imaging calibration and independent evaluation.
+Attribution and source licenses must accompany derived overlays/replay frames.
 
-## Restrictions and known limitations
+## 4. Jute property workbook
 
-Use for non-commercial research and teaching under the stated license. Preserve attribution and license on redistribution. The small held-out normal subsets limit false-alarm estimates. Natural color, lighting and surface differences can produce false alarms. Dataset images do not measure moisture, tensile strength, cellulose content, chemical treatment effects or raw fiber grade.
+nagesh kumart (2026), "Algorithms code (Nine models of swarm intelligence alogirthms-svr) and dataset", Mendeley Data V1, https://doi.org/10.17632/sckhb4fk2s.1 . CC BY 4.0. Original file is preserved at `data/sources/jute_properties.xlsx`.
+
+414 complete numeric records occur in Excel rows 2-415. Remaining formatted blank rows are ignored. Inputs: root content (%), defect (%), bundle strength (g/tex), fineness (tex). Outputs: yarn tenacity (source header Cn/tex, reported convention cN/tex), elongation (%). No image-to-row pairing exists.
+
+All 414 input tuples and full rows are unique. Seeded row split is fit 248, validation 83, test 83. There are no batch/specimen identifiers, so independence and prospective validity cannot be established. The rows are author-provided published measurements; this project did not independently audit their laboratory provenance or repeatability.
+
+## 5. Distribution
+
+`data/packs.json` lists the current version's actual fibre/material image shards with hashes. Bootstrap verifies and extracts them. The source workbook and CSVs are tracked directly. Raw source archives/Parquet files are excluded from Git. The previous wood/carpet dataset is no longer distributed in this version; it remains in Git history.

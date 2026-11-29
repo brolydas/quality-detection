@@ -12,7 +12,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT.parent/'output/Banana_Fiber_Quality_Report.pdf'
+OUT=ROOT.parent/'output/Jute_Fibre_Material_Analysis_Report.pdf'
 
 
 def inline(text):
@@ -39,12 +39,12 @@ def main():
     styles.add(ParagraphStyle(name='TableHeadClean',parent=styles['TableClean'],fontName='Helvetica-Bold',textColor=colors.white))
     styles.add(ParagraphStyle(name='CaptionClean',fontName='Helvetica-Oblique',fontSize=8.7,leading=12,spaceAfter=12,textColor=colors.HexColor('#64736A')))
     styles.add(ParagraphStyle(name='TitleClean',fontName='Helvetica-Bold',fontSize=35,leading=39,textColor=colors.HexColor('#173D2C'),spaceAfter=18))
-    doc=SimpleDocTemplate(str(OUT),pagesize=(210*mm,297*mm),rightMargin=19*mm,leftMargin=19*mm,topMargin=20*mm,bottomMargin=24*mm,title='Banana Fiber Quality Detection - Working Proxy Models and Development Pipeline',author='Prepared for Monu Prakash Nagar')
-    story=[Spacer(1,14*mm),Paragraph('APPLIED COMPUTER VISION / RESEARCH REPORT',styles['CaptionClean']),Paragraph('Banana Fiber<br/>Quality Detection',styles['TitleClean']),Paragraph('Working proxy models and a reproducible development pipeline',styles['SectionClean']),Spacer(1,5*mm),Paragraph('Prepared for <b>Monu Prakash Nagar</b><br/>Roll number <b>24118066</b><br/>29 November 2026',styles['BodyClean']),Spacer(1,8*mm)]
-    box=Table([[Paragraph('<b>Demonstrated:</b> fitted wood and carpet anomaly detection, complete dataset, held-out evaluation and a working local app.<br/><br/><b>Research boundary:</b> banana-fiber grades and physical properties have not been trained or validated.',styles['BodyClean'])]],colWidths=[172*mm])
+    doc=SimpleDocTemplate(str(OUT),pagesize=(210*mm,297*mm),rightMargin=19*mm,leftMargin=19*mm,topMargin=20*mm,bottomMargin=24*mm,title='Jute, Fibre and Material Analysis - Vision Monitoring and Machine Learning',author='Prepared for Monu Prakash Nagar')
+    story=[Spacer(1,14*mm),Paragraph('APPLIED COMPUTER VISION / RESEARCH REPORT',styles['CaptionClean']),Paragraph('Jute, Fibre and<br/>Material Analysis',styles['TitleClean']),Paragraph('Vision monitoring and measured-property machine learning',styles['SectionClean']),Spacer(1,5*mm),Paragraph('Prepared for <b>Monu Prakash Nagar</b><br/>Roll number <b>24118066</b><br/>29 November 2026',styles['BodyClean']),Spacer(1,8*mm)]
+    box=Table([[Paragraph('<b>Implemented:</b> actual jute/bast-fibre image analysis, natural-material identification and trained jute yarn-property prediction.<br/><br/><b>Evidence boundary:</b> geometry, material identity and measured-input regression are distinct; commercial image grades are not validated.',styles['BodyClean'])]],colWidths=[172*mm])
     box.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#EAF0DF')),('BOX',(0,0),(-1,-1),.6,colors.HexColor('#BCCDAD')),('LEFTPADDING',(0,0),(-1,-1),14),('RIGHTPADDING',(0,0),(-1,-1),14),('TOPPADDING',(0,0),(-1,-1),14),('BOTTOMPADDING',(0,0),(-1,-1),8)]));story.extend([box,Spacer(1,11*mm)])
-    story.append(Paragraph('Measured held-out image AUROC',styles['CaptionClean']))
-    metrics=Table([[Paragraph('<b>99.47%</b><br/>Wood / plant-based texture',styles['SectionClean']),Paragraph('<b>95.79%</b><br/>Carpet / textile surface',styles['SectionClean'])]],colWidths=[86*mm,86*mm]);story.extend([metrics,Spacer(1,8*mm),Paragraph('Source and executable instructions:<br/>https://github.com/brolydas/quality-detection',styles['BodyClean']),PageBreak()])
+    story.append(Paragraph('Measured held-out results',styles['CaptionClean']))
+    metrics=Table([[Paragraph('<b>85.00%</b><br/>Material identification accuracy',styles['SectionClean']),Paragraph('<b>0.9351</b><br/>Jute yarn tenacity R²',styles['SectionClean'])]],colWidths=[86*mm,86*mm]);story.extend([metrics,Spacer(1,8*mm),Paragraph('Source and executable instructions:<br/>https://github.com/brolydas/quality-detection',styles['BodyClean']),PageBreak()])
     lines=(ROOT/'docs/REPORT.md').read_text().splitlines();i=0;started=False
     while i<len(lines):
         line=lines[i].strip()
@@ -77,9 +77,9 @@ def main():
                     cropped=Image.new('RGB',(width,sum(x.height for x in slices)),'white');y=0
                     for crop in slices:cropped.paste(crop,(0,y));y+=crop.height
                     p=ROOT/'reports/wood/report_examples.png';cropped.save(p);width,height=cropped.size
-            maxw,maxh=172*mm,185*mm;factor=min(maxw/width,maxh/height)
+            maxw,maxh=172*mm,155*mm;factor=min(maxw/width,maxh/height)
             picture=RLImage(str(p),width=width*factor,height=height*factor)
-            story.append(KeepTogether([picture,Spacer(1,5),Paragraph(inline(caption)+' (full-resolution figure and all test predictions are included in the repository).',styles['CaptionClean'])]));i+=1;continue
+            story.append(KeepTogether([picture,Spacer(1,5),Paragraph(inline(caption),styles['CaptionClean'])]));i+=1;continue
         paragraph=[line];i+=1
         while i<len(lines) and lines[i].strip() and not lines[i].strip().startswith(('## ','|','![')):
             paragraph.append(lines[i].strip());i+=1
