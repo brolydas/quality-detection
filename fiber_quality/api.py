@@ -18,6 +18,14 @@ Image.MAX_IMAGE_PIXELS=24_000_000
 @app.get('/')
 def home():return FileResponse(Path(__file__).parent/'static/index.html')
 
+@app.get('/abaca')
+def abaca_home():return FileResponse(Path(__file__).parent/'static/abaca.html')
+
+@lru_cache(maxsize=1)
+def abaca_model():
+    from .abaca import AbacaDetector
+    return AbacaDetector()
+
 @app.get('/health')
 def health():return {'status':'ok','focus':['jute_fibres','bast_fibres','natural_materials'],'commercial_grade_validated':False}
 
@@ -81,11 +89,17 @@ def inspect(image,task,mode,calibration,roi,envelope,max_side=1600):
             result['overlay_png']=encode(overlay);result['mask_png']=encode(mask)
         elif task=='material':
             with lock:result=material_model().predict(image)
-        else:raise ValueError('Task must be fibres or material')
+        elif task=='abaca':
+            with lock:result,overlay=abaca_model().predict(image)
+            result['overlay_png']=encode(overlay)
+        else:raise ValueError('Task must be fibres, material or abaca')
         preview=ImageOps.exif_transpose(image).convert('RGB');preview.thumbnail((1000,1000));result['input_png']=encode(preview)
         return result
     except (ValueError,KeyError) as e:raise HTTPException(422,str(e)) from e
-    except FileNotFoundError as e:raise HTTPException(503,'Data/model missing; run bootstrap first.') from e
+    except FileNotFoundError as e:
+        message='Abaca weights missing; train the abaca model and set ABACA_WEIGHTS.' if task=='abaca' else 'Data/model missing; run bootstrap first.'
+        raise HTTPException(503,message) from e
+    except ImportError as e:raise HTTPException(503,'Install the optional abaca dependencies first.') from e
 
 @app.post('/api/analyze')
 async def analyze(file:UploadFile=File(...),task:str=Form('fibres'),mode:str=Form('auto'),microns_per_pixel:str=Form(''),roi:str=Form(''),bundle_envelope:bool=Form(False),max_side:int=Form(1600)):
@@ -120,3 +134,4 @@ def jute_examples():
     p=ROOT/'data/jute_properties.csv'
     if not p.exists():return []
     with p.open() as f:return [r for r in csv.DictReader(f) if r['split']=='test'][:3]
+

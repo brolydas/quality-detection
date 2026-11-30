@@ -1,0 +1,18 @@
+{
+  "checked_on": "2026-11-30",
+  "source": "https://universe.roboflow.com/team-12-design-project-abaca/abacafinalvlatest",
+  "dataset_version": 28,
+  "status": "awaiting_authenticated_dataset_export",
+  "training_completed": false,
+  "weights_available": false,
+  "measured_test_metrics": null,
+  "publisher_reference": {
+    "model_selected_on_overview": "abacafinalvlatest/23",
+    "map50": 0.995,
+    "precision": 0.986,
+    "recall": 0.994,
+    "independently_verified": false
+  },
+  "blockers": ["Dataset download requires Roboflow authentication", "Published Example 1 demo returned a model error"],
+  "note": "Publisher metrics and illustrative outputs must not be reported as this repository's trained results."
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "unit_checks": {
+    "command": "python -m unittest discover -s tests -p test_abaca.py -v",
+    "passed": 12,
+    "failed": 0,
+    "scope": "Synthetic dataset safeguards, mocked inference, mocked training and test-evaluation orchestration"
+  },
+  "python_compilation": "passed",
+  "cli_help": "passed",
+  "web_api_runtime_check": "not run: fastapi is absent in the local runtime",
+  "ultralytics_runtime_check": "not run: optional package and dataset export unavailable",
+  "real_dataset_training": "not run",
+  "camera_validation": "not run",
+  "full_existing_repository_suite": "not run: only changed files were staged locally"
+}

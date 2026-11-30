@@ -10,3 +10,8 @@ data/processed/
 outputs/
 models/backbone/
 *.log
+data/abaca/
+models/abaca/*.pt
+runs/
+*.zip
+

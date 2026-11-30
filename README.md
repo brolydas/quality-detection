@@ -1,5 +1,14 @@
 # Jute & Fibre Analysis Lab
 
+## Abaca grade dataset pipeline
+
+Added support for the requested **AbacaFinalVLatest** dataset: eight supervised grade labels, YOLO11n training, held-out test evaluation, image/video/camera inference and a local upload page at `/abaca`.
+
+**Status:** code and synthetic safeguard tests completed; abaca training has not run. Roboflow's dataset export requires login/API access. No abaca checkpoint or newly measured abaca accuracy is bundled. The creator's displayed 99.5% mAP@50 is an external reference, not our result.
+
+Start with [abaca setup and expected outputs](docs/ABACA.md) or the [Colab notebook](notebooks/abaca_training.ipynb). Existing fitted jute/material models do not predict these abaca grades.
+
+
 **Real jute/fibre monitoring, natural-material identification, and measured-property ML.**
 
 This version focuses on actual fibres and their materials. The former wood/carpet demonstration is retained only in Git history. The current application has three working paths:
@@ -120,3 +129,4 @@ python -m fiber_quality.cli train-anomaly --manifest data/jute_manifest.csv --ou
 ```
 
 The lotus paper informs the monitoring structure: image acquisition, ROI segmentation, geometric signal extraction and causal smoothing. It does not supply a transferable trained jute quality model. Commercial grade validation, calibrated lustre, tensile testing and actual target-board/camera throughput remain separate validation tasks.
+

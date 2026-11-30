@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abaca grade inspection</title>
+<style>body{font:17px Georgia,serif;max-width:960px;margin:40px auto;padding:20px;background:#f4f1e9;color:#202821}button,input{font:inherit;padding:10px;margin:10px 0}img{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#275941}</style>
+<a href="/">Fibre analysis lab</a><h1>Abaca grade inspection</h1>
+<p>Upload a photograph to detect EF, G, H, I, JK, M1, S2 or S3. Requires a locally trained abaca checkpoint.</p>
+<p>Predictions describe the dataset's visual grade labels. Strength, diameter and banana-fibre grading require separate validation.</p>
+<form id="form"><input id="image" type="file" accept="image/*" required><br><button id="run">Inspect image</button></form>
+<p id="status" role="status"></p><img id="overlay" alt="Predicted grade and bounding boxes" hidden><pre id="result"></pre>
+<script>
+document.getElementById('form').onsubmit=async e=>{
+ e.preventDefault();const button=document.getElementById('run'),status=document.getElementById('status');
+ button.disabled=true;status.textContent='Inspecting…';document.getElementById('overlay').hidden=true;document.getElementById('result').textContent='';
+ try{const body=new FormData();body.append('file',document.getElementById('image').files[0]);body.append('task','abaca');
+ const response=await fetch('/api/analyze',{method:'POST',body});const result=await response.json();
+ if(!response.ok)throw new Error(result.detail||'Inspection failed');
+ document.getElementById('overlay').src='data:image/png;base64,'+result.overlay_png;document.getElementById('overlay').hidden=false;
+ delete result.overlay_png;delete result.input_png;document.getElementById('result').textContent=JSON.stringify(result,null,2);status.textContent='Inspection complete';
+ }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
+};
+</script></html>
