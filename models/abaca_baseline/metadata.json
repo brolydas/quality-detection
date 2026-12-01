@@ -1,0 +1,15 @@
+{
+  "task": "whole_image_grade_classification",
+  "feature_version": "lab-hsv-spatial-hist16-hog128-v1",
+  "selected_C": 0.001,
+  "model_sha256": "cc0f780f4f03d9eb6f29d1da2ecd233d47665115b6e36eb48678c97c2ea18215",
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.5.2",
+    "sklearn": "1.9.0",
+    "skimage": "0.26.0",
+    "cv2": "5.1.0"
+  },
+  "inference": "Numeric NPZ loaded with allow_pickle=False; no external weights required.",
+  "validation_scope": "Existing exported image splits; no batch/banana validation."
+}

@@ -3,18 +3,18 @@
 <title>Abaca grade inspection</title>
 <style>body{font:17px Georgia,serif;max-width:960px;margin:40px auto;padding:20px;background:#f4f1e9;color:#202821}button,input{font:inherit;padding:10px;margin:10px 0}img{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#275941}</style>
 <a href="/">Fibre analysis lab</a><h1>Abaca grade inspection</h1>
-<p>Upload a photograph to detect EF, G, H, I, JK, M1, S2 or S3. Requires a locally trained abaca checkpoint.</p>
+<p>Upload a photograph to predict EF, G, H, I, JK, M1, S2 or S3. The offline classifier predicts one grade for the whole photograph. YOLO detection requires a separate checkpoint.</p>
 <p>Predictions describe the dataset's visual grade labels. Strength, diameter and banana-fibre grading require separate validation.</p>
-<form id="form"><input id="image" type="file" accept="image/*" required><br><button id="run">Inspect image</button></form>
+<form id="form"><label for="model">Model</label> <select id="model"><option value="abaca-baseline">Offline whole-image classifier</option><option value="abaca">YOLO detector (requires trained weights)</option></select><br><input id="image" type="file" accept="image/*" required><br><button id="run">Inspect image</button></form>
 <p id="status" role="status"></p><img id="overlay" alt="Predicted grade and bounding boxes" hidden><pre id="result"></pre>
 <script>
 document.getElementById('form').onsubmit=async e=>{
  e.preventDefault();const button=document.getElementById('run'),status=document.getElementById('status');
  button.disabled=true;status.textContent='Inspecting…';document.getElementById('overlay').hidden=true;document.getElementById('result').textContent='';
- try{const body=new FormData();body.append('file',document.getElementById('image').files[0]);body.append('task','abaca');
+ try{const body=new FormData();body.append('file',document.getElementById('image').files[0]);body.append('task',document.getElementById('model').value);
  const response=await fetch('/api/analyze',{method:'POST',body});const result=await response.json();
  if(!response.ok)throw new Error(result.detail||'Inspection failed');
- document.getElementById('overlay').src='data:image/png;base64,'+result.overlay_png;document.getElementById('overlay').hidden=false;
+ document.getElementById('overlay').src='data:image/png;base64,'+result.overlay_png;document.getElementById('overlay').alt=result.task==='whole_image_grade_classification'?'Input photograph; grade appears in results below':'Predicted grades and bounding boxes';document.getElementById('overlay').hidden=false;
  delete result.overlay_png;delete result.input_png;document.getElementById('result').textContent=JSON.stringify(result,null,2);status.textContent='Inspection complete';
  }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
 };

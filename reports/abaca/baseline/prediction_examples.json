@@ -1,0 +1,98 @@
+[
+  {
+    "filename": "EF102_jpg.rf.f091422f8e065d49da2b04e28b08b91f.jpg",
+    "true_grade": "Abaca Grade - EF",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - EF",
+    "decision_margin": 2.8155783085504673,
+    "confidence_probability": null,
+    "latency_ms": 89.6542000118643,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "G104_jpg.rf.fdac7778f6b03f33c1b1d267d98e58e3.jpg",
+    "true_grade": "Abaca Grade - G",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - G",
+    "decision_margin": 1.997608918715162,
+    "confidence_probability": null,
+    "latency_ms": 3.994300030171871,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "H106_jpg.rf.3e617d74a12be5d61738c78badaa5ea6.jpg",
+    "true_grade": "Abaca Grade - H",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - H",
+    "decision_margin": 1.7353889440723642,
+    "confidence_probability": null,
+    "latency_ms": 3.30550002399832,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "I112_jpg.rf.0b7cd9cee1978f174dedc3eded7122be.jpg",
+    "true_grade": "Abaca Grade - I",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - I",
+    "decision_margin": 1.4766748616070768,
+    "confidence_probability": null,
+    "latency_ms": 4.5412000035867095,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "JK108_jpg.rf.e76c79f0f6b11737d1d383442142ed58.jpg",
+    "true_grade": "Abaca Grade - JK",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - JK",
+    "decision_margin": 0.5926654284499334,
+    "confidence_probability": null,
+    "latency_ms": 3.9091999642550945,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "M1_100_jpg.rf.23d4e1036e807f63bdd4f61df5c68f3c.jpg",
+    "true_grade": "Abaca Grade - M1",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - M1",
+    "decision_margin": 2.2345896213703154,
+    "confidence_probability": null,
+    "latency_ms": 3.2905000261962414,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "S2116_jpg.rf.f2cc0f5c82fb1b89e4b270dff93f3867.jpg",
+    "true_grade": "Abaca Grade - S2",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - S2",
+    "decision_margin": 1.6496956691595415,
+    "confidence_probability": null,
+    "latency_ms": 3.2180999987758696,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  },
+  {
+    "filename": "S3xII121_jpg.rf.e7cd9a53affdb439a44896170eb9f50f.jpg",
+    "true_grade": "Abaca Grade - S3",
+    "task": "whole_image_grade_classification",
+    "grade": "Abaca Grade - S3",
+    "decision_margin": 1.6996099391194,
+    "confidence_probability": null,
+    "latency_ms": 4.011200042441487,
+    "bounding_boxes": null,
+    "banana_validated": false,
+    "physical_properties": null
+  }
+]

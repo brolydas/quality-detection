@@ -1,0 +1,206 @@
+{
+  "status": "measured_test_classification",
+  "task": "whole_image_grade_classification",
+  "detector_map": null,
+  "feature_version": "lab-hsv-spatial-hist16-hog128-v1",
+  "classes": [
+    "Abaca Grade - EF",
+    "Abaca Grade - G",
+    "Abaca Grade - H",
+    "Abaca Grade - I",
+    "Abaca Grade - JK",
+    "Abaca Grade - M1",
+    "Abaca Grade - S2",
+    "Abaca Grade - S3"
+  ],
+  "split_counts": {
+    "train": 9594,
+    "val": 426,
+    "test": 374
+  },
+  "validation_candidates": [
+    {
+      "C": 0.001,
+      "validation_accuracy": 0.9812206572769953,
+      "validation_macro_f1": 0.9801230270085832,
+      "fit_seconds": 34.81161990005057
+    },
+    {
+      "C": 0.01,
+      "validation_accuracy": 0.9788732394366197,
+      "validation_macro_f1": 0.9776220416159263,
+      "fit_seconds": 46.11528179998277
+    },
+    {
+      "C": 0.1,
+      "validation_accuracy": 0.9812206572769953,
+      "validation_macro_f1": 0.9800887045484882,
+      "fit_seconds": 129.42178839998087
+    }
+  ],
+  "selected_C": 0.001,
+  "selection": "Highest macro-F1 among three completed validation fits; C=1 trial stopped after over five CPU minutes without completion. Selected C refitted on the training split only.",
+  "test_accuracy": 0.9812834224598931,
+  "test_macro_f1": 0.9810383388971362,
+  "per_class": {
+    "Abaca Grade - EF": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+    },
+    "Abaca Grade - G": {
+      "precision": 0.9591836734693877,
+      "recall": 0.94,
+      "f1-score": 0.9494949494949495,
+      "support": 50.0
+    },
+    "Abaca Grade - H": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+    },
+    "Abaca Grade - I": {
+      "precision": 1.0,
+      "recall": 0.9183673469387755,
+      "f1-score": 0.9574468085106383,
+      "support": 49.0
+    },
+    "Abaca Grade - JK": {
+      "precision": 0.9433962264150944,
+      "recall": 1.0,
+      "f1-score": 0.970873786407767,
+      "support": 50.0
+    },
+    "Abaca Grade - M1": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 50.0
+    },
+    "Abaca Grade - S2": {
+      "precision": 0.9803921568627451,
+      "recall": 1.0,
+      "f1-score": 0.9900990099009901,
+      "support": 50.0
+    },
+    "Abaca Grade - S3": {
+      "precision": 0.9615384615384616,
+      "recall": 1.0,
+      "f1-score": 0.9803921568627451,
+      "support": 25.0
+    },
+    "accuracy": 0.9812834224598931,
+    "macro avg": {
+      "precision": 0.9805638147857111,
+      "recall": 0.982295918367347,
+      "f1-score": 0.9810383388971362,
+      "support": 374.0
+    },
+    "weighted avg": {
+      "precision": 0.9817835945877618,
+      "recall": 0.9812834224598931,
+      "f1-score": 0.981144611841645,
+      "support": 374.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      50,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      47,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      45,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      50,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25
+    ]
+  ],
+  "cached_feature_scoring_ms_per_image": 0.017351336885532514,
+  "limitations": [
+    "Not an object detector; no predicted boxes or mAP.",
+    "Existing export splits; specimen/batch independence is unverified.",
+    "Colour/background shortcuts and near duplicates remain possible.",
+    "No banana-fibre transfer, physical property or live camera validation."
+  ],
+  "model_sha256": "cc0f780f4f03d9eb6f29d1da2ecd233d47665115b6e36eb48678c97c2ea18215",
+  "fresh_checkpoint_predictions_reproduced": 374,
+  "single_image_feature_and_scoring_latency_ms": {
+    "median": 3.7072999693918973,
+    "p95": 5.132579978089778,
+    "mean": 4.127566043703373,
+    "samples": 374,
+    "scope": "PIL image loaded before timer; feature extraction and classifier included; disk I/O and camera capture excluded"
+  }
+}

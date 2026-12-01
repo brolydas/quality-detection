@@ -1,8 +1,9 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "unit_checks": {
-    "command": "python -m unittest discover -s tests -p test_abaca.py -v",
-    "passed": 12,
+    "command": "python -m unittest discover -s tests -p 'test_abaca*.py' -v",
+    "passed": 14,
+    "skipped": 1,
     "failed": 0,
     "scope": "Synthetic dataset safeguards, mocked inference, mocked training and test-evaluation orchestration"
   },
@@ -10,7 +11,8 @@
   "cli_help": "passed",
   "web_api_runtime_check": "not run: fastapi is absent in the local runtime",
   "ultralytics_runtime_check": "not run: optional package and dataset export unavailable",
-  "real_dataset_training": "not run",
+  "real_dataset_training": "Whole-image offline baseline completed; YOLO not run",
+  "fresh_checkpoint_predictions_reproduced": 374,
   "camera_validation": "not run",
   "full_existing_repository_suite": "not run: only changed files were staged locally"
 }

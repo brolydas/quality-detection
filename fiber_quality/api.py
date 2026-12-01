@@ -26,6 +26,11 @@ def abaca_model():
     from .abaca import AbacaDetector
     return AbacaDetector()
 
+@lru_cache(maxsize=1)
+def abaca_baseline_model():
+    from .abaca_baseline import Baseline
+    return Baseline(ROOT/'models/abaca_baseline/model.npz')
+
 @app.get('/health')
 def health():return {'status':'ok','focus':['jute_fibres','bast_fibres','natural_materials'],'commercial_grade_validated':False}
 
@@ -92,12 +97,15 @@ def inspect(image,task,mode,calibration,roi,envelope,max_side=1600):
         elif task=='abaca':
             with lock:result,overlay=abaca_model().predict(image)
             result['overlay_png']=encode(overlay)
-        else:raise ValueError('Task must be fibres, material or abaca')
+        elif task=='abaca-baseline':
+            with lock:result=abaca_baseline_model().predict(image)
+            result['overlay_png']=encode(image)
+        else:raise ValueError('Task must be fibres, material, abaca or abaca-baseline')
         preview=ImageOps.exif_transpose(image).convert('RGB');preview.thumbnail((1000,1000));result['input_png']=encode(preview)
         return result
     except (ValueError,KeyError) as e:raise HTTPException(422,str(e)) from e
     except FileNotFoundError as e:
-        message='Abaca weights missing; train the abaca model and set ABACA_WEIGHTS.' if task=='abaca' else 'Data/model missing; run bootstrap first.'
+        message='Abaca weights missing; train the abaca model and set ABACA_WEIGHTS.' if task=='abaca' else 'Baseline checkpoint missing; see docs/ABACA_BASELINE.md.' if task=='abaca-baseline' else 'Data/model missing; run bootstrap first.'
         raise HTTPException(503,message) from e
     except ImportError as e:raise HTTPException(503,'Install the optional abaca dependencies first.') from e
 

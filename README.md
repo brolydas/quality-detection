@@ -4,7 +4,9 @@
 
 Added support for the requested **AbacaFinalVLatest** dataset: eight supervised grade labels, YOLO11n training, held-out test evaluation, image/video/camera inference and a local upload page at `/abaca`.
 
-**Status:** code and synthetic safeguard tests completed; abaca training has not run. Roboflow's dataset export requires login/API access. No abaca checkpoint or newly measured abaca accuracy is bundled. The creator's displayed 99.5% mAP@50 is an external reference, not our result.
+**Measured offline baseline (1 December 2026):** trained on the supplied v28 export; **367/374 correct (98.13% accuracy), macro-F1 0.9810**. The fitted whole-image classifier is included in `models/abaca_baseline/`. All 374 saved-checkpoint predictions were reproduced. [Results, limitations and run commands](docs/ABACA_BASELINE.md).
+
+YOLO detector training remains pending because package installation is blocked in the execution environment. Its mAP is unmeasured. The creator's displayed 99.5% mAP@50 is an external reference for a different model. Our baseline predicts one grade per photograph and does not localise regions; independent batch/camera and banana-fibre validation remain pending.
 
 Start with [abaca setup and expected outputs](docs/ABACA.md) or the [Colab notebook](notebooks/abaca_training.ipynb). Existing fitted jute/material models do not predict these abaca grades.
 

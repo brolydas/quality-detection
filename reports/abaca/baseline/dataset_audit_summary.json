@@ -1,0 +1,50 @@
+{
+  "source": "https://universe.roboflow.com/team-12-design-project-abaca/abacafinalvlatest",
+  "version": 28,
+  "audit_passed": true,
+  "splits": {
+    "train": {
+      "images": 9594,
+      "boxes_by_class": {
+        "Abaca Grade - EF": 2400,
+        "Abaca Grade - G": 2400,
+        "Abaca Grade - H": 2400,
+        "Abaca Grade - I": 2391,
+        "Abaca Grade - JK": 2400,
+        "Abaca Grade - M1": 2400,
+        "Abaca Grade - S2": 2400,
+        "Abaca Grade - S3": 2394
+      }
+    },
+    "val": {
+      "images": 426,
+      "boxes_by_class": {
+        "Abaca Grade - EF": 100,
+        "Abaca Grade - G": 100,
+        "Abaca Grade - H": 100,
+        "Abaca Grade - I": 102,
+        "Abaca Grade - JK": 100,
+        "Abaca Grade - M1": 100,
+        "Abaca Grade - S2": 100,
+        "Abaca Grade - S3": 150
+      }
+    },
+    "test": {
+      "images": 374,
+      "boxes_by_class": {
+        "Abaca Grade - EF": 100,
+        "Abaca Grade - G": 100,
+        "Abaca Grade - H": 100,
+        "Abaca Grade - I": 98,
+        "Abaca Grade - JK": 100,
+        "Abaca Grade - M1": 100,
+        "Abaca Grade - S2": 100,
+        "Abaca Grade - S3": 50
+      }
+    }
+  },
+  "issues": [],
+  "limitation": "Specimen IDs unavailable; no guarantee of batch independence or absence of near duplicates.",
+  "portable_manifest_sha256": "3c2fc43d04f037c68b499b3c1d08abc50d53ed0de70be2de6f892ed63bc9702b",
+  "source_zip_sha256": "30a3c5174c2c056052811825ad03a5311ca15ba385887ac548a48a2f781dbcb1"
+}

@@ -1,5 +1,7 @@
 # Abaca grade detection
 
+**1 December update:** the supplied export has been audited and an offline whole-image grade classifier has been fitted. It scored 98.13% accuracy and 0.9810 macro-F1 on 374 test images. [Measured baseline report and checkpoint instructions](ABACA_BASELINE.md). The YOLO detector experiment below remains pending; classification accuracy is not mAP.
+
 ## Dataset verified on 30 November 2026
 
 Source: [AbacaFinalVLatest](https://universe.roboflow.com/team-12-design-project-abaca/abacafinalvlatest), Team 12 Design Project Abaca, 2025. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This integration adapts the dataset to local YOLO training; dataset authors do not endorse this project. Images and weights have not been downloaded or redistributed in this change.
